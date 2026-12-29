@@ -1238,7 +1238,8 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
       return Promise.resolve(null);
     },
     signup: function (email, password) {
-      return supa('/auth/v1/signup', { method: 'POST', body: { email: email, password: password, data: { lang: S.lang } } })
+      var back = location.origin + location.pathname;
+      return supa('/auth/v1/signup', { method: 'POST', body: { email: email, password: password, data: { lang: S.lang }, options: { email_redirect_to: back } } })
         .then(function (r) {
           if (r && r.access_token) { Auth.save(normalize(r)); S.user = S.session.user; return { confirmed: true }; }
           return { confirmed: false };
@@ -2278,7 +2279,7 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
         if (btn) { btn.disabled = false; btn.textContent = t('auth.submit.up'); }
         return;
       }
-      return bootUser();
+      return A.bootUser();
     }).catch(function (e) {
       authMsg(e && e.status === 400 ? t('err.auth') : (e.message || t('err.net')), true);
       if (btn) { btn.disabled = false; btn.textContent = authMode === 'in' ? t('auth.submit.in') : t('auth.submit.up'); }
