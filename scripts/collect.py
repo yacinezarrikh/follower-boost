@@ -231,7 +231,7 @@ def read_current_snapshot():
     """The snapshot currently embedded in index.html (used for the Instagram block)."""
     try:
         html = open(INDEX, encoding='utf-8').read()
-        m = re.search(r'window\.__SNAPSHOT__ = (\{.*?\});\n', html, re.S)
+        m = re.search(r'window\.__SNAPSHOT__ = (\{.*?\});</script>', html, re.S)
         return json.loads(m.group(1)) if m else {}
     except Exception:
         return {}
@@ -313,8 +313,8 @@ def build_snapshot(prev):
 def patch_index(snap):
     html = open(INDEX, encoding='utf-8').read()
     payload = json.dumps(snap, ensure_ascii=False)
-    new, n = re.subn(r'window\.__SNAPSHOT__ = \{.*?\};\n',
-                     'window.__SNAPSHOT__ = ' + payload + ';\n', html, count=1, flags=re.S)
+    new, n = re.subn(r'window\.__SNAPSHOT__ = \{.*?\};</script>',
+                     'window.__SNAPSHOT__ = ' + payload + ';</script>', html, count=1, flags=re.S)
     if not n:
         raise SystemExit('snapshot marker not found in index.html')
     open(INDEX, 'w', encoding='utf-8').write(new)
