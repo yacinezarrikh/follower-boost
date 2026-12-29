@@ -1,0 +1,24 @@
+ACTIONS DU JOUR — 2026-12-29 (données du 2026-12-29T19:44:47Z)
+YouTube @seerahlight · Instagram @lightseerah
+Métriques : 36 abonnés · 65 vidéos · 41 vues/vidéo · meilleur format clip · meilleure heure 9:00 UTC
+
+1. [youtube / publish] Extrait de l’épisode 14 — même structure que « القليل الدائم — مقتطف من الحلقة الثامنة »
+   → Publier aujourd’hui à 09:00 UTC (10:00 Maroc) un contenu « Extrait », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.
+   pourquoi : Ce format fait 91 vues en moyenne contre 41 pour la chaîne, sur 2 vidéos.
+   preuve : format=clip avg=91 channelAvg=41
+2. [instagram / publish] Un reel de l’extrait du jour, avec l’appel à suivre à l’écran (2 s)
+   → Réutiliser l’extrait publié sur YouTube, ajouter une dernière image « تابع للحلقة القادمة » et publier à 18:00 Maroc.
+   pourquoi : 12 publications et 0 abonné : le contenu circule, la conversion n’a jamais été demandée.
+   preuve : ig followers=0 posts=12
+3. [youtube / retitle] Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne
+   → Titre actuel : « الاستعداد لرمضان: الجار والفقير على المائدة — الحلقة 11 ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.
+   pourquoi : Cette vidéo fait 0 vues pour 41 de moyenne : le clic est le goulot.
+   preuve : worstVideo=Oa-667KwyBo views=0
+4. [youtube / format] Reprendre le format qui explose chez « استوديو النشامى للإنتاج الفني » (108.7M vues)
+   → Une vidéo de 60 s, une seule scène historique, une phrase par plan, le texte incrusté. Même sujet que l’épisode du jour, monté dans ce style.
+   pourquoi : La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».
+   preuve : topTrendViews=108714525
+5. [youtube / stop] Suspendre « Savants » pendant une semaine
+   → Ne pas produire ce format aujourd’hui ; le temps libéré va au format qui marche.
+   pourquoi : 2 vidéos de ce format totalisent 0 vues en moyenne. Ce n’est pas un problème de qualité mais de demande.
+   preuve : format=scholars avg=0 n=2
