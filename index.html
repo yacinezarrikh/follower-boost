@@ -1,0 +1,2499 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Follower Boost AI</title>
+<meta name="description" content="Analyse de compte, concurrence, hashtags, heures de publication et idées de contenu. Sans aucune action automatisée sur les comptes.">
+<meta name="theme-color" content="#0B0F17">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%237C5CFF'/%3E%3Cpath d='M20 44 L32 18 L44 44' stroke='white' stroke-width='6' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Follower Boost AI — interface */
+:root{
+  --bg:#0B0F17; --bg2:#0E1420; --panel:#121826; --panel2:#161E2E; --line:#1F2937;
+  --text:#E6EDF7; --muted:#93A1B5; --dim:#6B7A90;
+  --accent:#7C5CFF; --accent-soft:rgba(124,92,255,.14);
+  --teal:#22D3A6; --teal-soft:rgba(34,211,166,.12);
+  --warn:#F5A524; --warn-soft:rgba(245,165,36,.12);
+  --danger:#F04438; --danger-soft:rgba(240,68,56,.12);
+  --radius:14px; --radius-sm:10px;
+  --shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 8px 24px rgba(0,0,0,.25);
+  --font:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--font);-webkit-font-smoothing:antialiased}
+body{min-height:100vh;font-size:15px;line-height:1.5}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;font-weight:650;letter-spacing:-.01em}
+h1{font-size:26px}h2{font-size:19px}h3{font-size:16px}h4{font-size:14px}
+p{margin:0}
+button{font-family:inherit}
+::selection{background:var(--accent-soft)}
+.boot{position:fixed;inset:0;display:flex;gap:12px;align-items:center;justify-content:center;color:var(--muted);font-weight:600}
+.boot-dot{width:10px;height:10px;border-radius:50%;background:var(--accent);animation:pulse 1s infinite alternate}
+@keyframes pulse{from{opacity:.25;transform:scale(.8)}to{opacity:1;transform:scale(1.1)}}
+
+/* ---------- buttons / inputs ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text);
+  padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s ease;white-space:nowrap}
+.btn:hover{border-color:#2C3A52;background:#1B2434}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:linear-gradient(180deg,#8A6DFF,#6B4BF0);border-color:#6B4BF0;color:#fff}
+.btn-primary:hover{background:linear-gradient(180deg,#9479FF,#7355F5);border-color:#7355F5}
+.btn-ghost{background:transparent}
+.btn-danger{background:var(--danger-soft);border-color:rgba(240,68,56,.35);color:#FFB4AE}
+.btn-sm{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn-block{width:100%}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600}
+input,select,textarea{width:100%;background:#0D131F;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:11px 13px;font-size:14px;font-family:inherit;outline:none;transition:.15s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input::placeholder{color:#5A677C}
+.field{margin-bottom:14px}
+.hint{font-size:12px;color:var(--dim);margin-top:6px}
+.err{color:#FF9E96;font-size:13px;margin-top:8px}
+.ok{color:var(--teal);font-size:13px;margin-top:8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1 1 180px}
+.switch{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+
+/* ---------- auth ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr}
+.auth-brand{padding:48px;display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(1200px 600px at 10% 0%,rgba(124,92,255,.22),transparent 60%),radial-gradient(900px 500px at 80% 100%,rgba(34,211,166,.14),transparent 60%),var(--bg2);
+  border-inline-end:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:11px;font-weight:750;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#8A6DFF,#5B3BE8);display:grid;place-items:center;color:#fff;font-weight:800}
+.auth-pitch h1{font-size:34px;line-height:1.15;margin-bottom:14px;max-width:16ch}
+.auth-pitch p{color:var(--muted);max-width:46ch;font-size:15px}
+.auth-points{margin-top:26px;display:grid;gap:12px}
+.auth-point{display:flex;gap:11px;align-items:flex-start;color:#C8D3E2;font-size:14px}
+.tick{flex:0 0 auto;width:20px;height:20px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-size:12px;margin-top:2px}
+.auth-foot{color:var(--dim);font-size:12px;max-width:44ch}
+.auth-panel{display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.auth-card{width:100%;max-width:400px}
+.tabs{display:flex;gap:6px;background:#0D131F;border:1px solid var(--line);padding:5px;border-radius:12px;margin-bottom:22px}
+.tabs button{flex:1;background:transparent;border:0;color:var(--muted);padding:9px;border-radius:8px;font-weight:650;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--panel2);color:var(--text);box-shadow:var(--shadow)}
+.divider{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:12px;margin:18px 0}
+.divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:244px 1fr;min-height:100vh}
+.side{background:var(--bg2);border-inline-end:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.side .logo{padding:4px 8px 18px;font-size:15px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:10px;color:var(--muted);font-size:14px;font-weight:600;cursor:pointer;border:1px solid transparent}
+.nav-item:hover{background:var(--panel);color:var(--text);text-decoration:none}
+.nav-item.on{background:var(--accent-soft);color:#DCD3FF;border-color:rgba(124,92,255,.25)}
+.nav-item .ic{width:18px;text-align:center;opacity:.9}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:10px}
+.user-chip{display:flex;align-items:center;gap:10px;padding:8px;border-radius:10px;background:var(--panel)}
+.avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(140deg,#8A6DFF,#22D3A6);display:grid;place-items:center;font-size:13px;font-weight:800;color:#0B0F17}
+.user-chip small{display:block;color:var(--dim);font-size:11px}
+.main{padding:26px 30px 60px;min-width:0}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+.topbar .actions{display:flex;gap:8px;flex-wrap:nowrap;flex:0 0 auto}
+.topbar .sub{color:var(--muted);font-size:13px;margin-top:4px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);padding:6px 11px;border-radius:999px;font-size:12px;color:var(--muted);font-weight:600}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.dot.warn{background:var(--warn)} .dot.off{background:var(--dim)}
+
+/* ---------- cards ---------- */
+.grid{display:grid;gap:16px}
+.g4{grid-template-columns:repeat(4,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.card-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.card-h p{color:var(--muted);font-size:13px;margin-top:4px}
+.kpi-label{color:var(--muted);font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.kpi-value{font-size:30px;font-weight:750;letter-spacing:-.02em;margin:8px 0 4px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-value.sm{font-size:19px}
+.kpi-delta{font-size:12.5px;color:var(--dim)}
+.kpi-delta.up{color:var(--teal)} .kpi-delta.down{color:#FF9E96}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.01em}
+.badge.ok{background:var(--teal-soft);color:var(--teal)}
+.badge.warn{background:var(--warn-soft);color:#FFC670}
+.badge.bad{background:var(--danger-soft);color:#FF9E96}
+.badge.info{background:var(--accent-soft);color:#C3B5FF}
+.badge.neutral{background:#1B2434;color:var(--muted)}
+.note{border:1px solid var(--line);border-inline-start:3px solid var(--accent);background:var(--panel2);border-radius:10px;padding:12px 14px;font-size:13.5px;color:#C8D3E2}
+.note.warn{border-inline-start-color:var(--warn)}
+.note.bad{border-inline-start-color:var(--danger)}
+.note.ok{border-inline-start-color:var(--teal)}
+
+/* ---------- tables ---------- */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:start;color:var(--dim);font-weight:650;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:9px 10px;border-bottom:1px solid var(--line)}
+td{padding:11px 10px;border-bottom:1px solid #182130;vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
+.tbl-wrap{overflow-x:auto;margin:0 -4px}
+.trunc{max-width:380px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ---------- charts ---------- */
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--dim);font-size:10px;font-family:var(--font)}
+.bars{display:grid;gap:10px}
+.bar-row{display:grid;grid-template-columns:120px 1fr 64px;gap:10px;align-items:center;font-size:13px}
+.bar{height:9px;border-radius:6px;background:#1B2434;overflow:hidden}
+.bar span{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7C5CFF,#22D3A6)}
+.bar-val{text-align:end;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* ---------- wizard ---------- */
+.wizard{max-width:760px;margin:0 auto}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.step{flex:1;height:4px;border-radius:4px;background:#1B2434}
+.step.on{background:var(--accent)}
+.platforms{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.platform{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 8px;border:1px solid var(--line);border-radius:12px;background:var(--panel);cursor:pointer;font-size:12.5px;font-weight:650;color:var(--muted);text-align:center}
+.platform:hover{border-color:#2C3A52;color:var(--text)}
+.platform.on{border-color:var(--accent);background:var(--accent-soft);color:#E6EDF7}
+.platform.soon{opacity:.55}
+.platform .pi{font-size:20px;line-height:1}
+.idea{border:1px solid var(--line);border-radius:12px;padding:15px;background:var(--panel2);margin-bottom:12px}
+.idea h4{margin-bottom:6px}
+.idea .meta{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.caption{background:#0D131F;border:1px solid var(--line);border-radius:10px;padding:11px;font-size:13px;color:#C8D3E2;white-space:pre-wrap;margin-top:8px}
+.caption .cap-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;color:var(--dim);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:#1B2434;border:1px solid var(--line);color:#B9C6D8;border-radius:999px;padding:4px 10px;font-size:12px}
+.toast{position:fixed;inset-inline:auto;bottom:22px;inset-inline-end:22px;background:#182235;border:1px solid #2C3A52;color:var(--text);
+  padding:12px 16px;border-radius:12px;font-size:13.5px;box-shadow:0 12px 40px rgba(0,0,0,.45);z-index:60;max-width:340px}
+.toast.bad{border-color:rgba(240,68,56,.45)}
+.empty{padding:26px;text-align:center;color:var(--muted);font-size:13.5px}
+.list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.list li{display:flex;gap:10px;font-size:13.5px;color:#C8D3E2;align-items:flex-start}
+.list li .b{flex:0 0 auto;width:18px;height:18px;border-radius:6px;display:grid;place-items:center;font-size:11px;margin-top:2px}
+.b.good{background:var(--teal-soft);color:var(--teal)}
+.b.bad{background:var(--danger-soft);color:#FF9E96}
+.b.mid{background:var(--warn-soft);color:#FFC670}
+.mono{font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skel{background:linear-gradient(90deg,#141B29,#1B2434,#141B29);background-size:200% 100%;animation:sk 1.2s infinite;border-radius:8px;height:14px}
+@keyframes sk{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* ---------- rtl ---------- */
+[dir="rtl"] .bar span{background:linear-gradient(270deg,#7C5CFF,#22D3A6)}
+[dir="rtl"] .trunc{max-width:380px}
+
+/* ---------- responsive ---------- */
+@media (max-width:1080px){.g4{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+  .auth{grid-template-columns:1fr}
+  .auth-brand{display:none}
+  .shell{grid-template-columns:1fr}
+  .side{position:fixed;inset-inline:0;bottom:0;top:auto;height:auto;flex-direction:row;overflow-x:auto;padding:8px;gap:4px;z-index:50;border-top:1px solid var(--line);border-inline-end:0}
+  .side .logo,.side-foot{display:none}
+  .nav-item{flex-direction:column;gap:4px;font-size:10.5px;padding:8px 10px;min-width:64px;text-align:center}
+  .nav-item .ic{font-size:16px}
+  .main{padding:18px 14px 96px}
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3,.g2{grid-template-columns:1fr}
+  .card{padding:14px}
+  .kpi-value{font-size:24px}
+  .nav-item{min-width:58px;padding:7px 8px;font-size:10px}
+  .platforms{grid-template-columns:repeat(2,1fr)}
+  .bar-row{grid-template-columns:92px 1fr 52px}
+  h1{font-size:22px}
+  .kpi-value{font-size:24px}
+}
+
+</style>
+</head>
+<body>
+<div id="boot" class="boot"><div class="boot-dot"></div><span>Follower Boost AI</span></div>
+<div id="app" hidden></div>
+<noscript><p style="padding:2rem;color:#E6EDF7">Activez JavaScript pour utiliser l'application. / فعّل JavaScript لاستخدام التطبيق.</p></noscript>
+<script>window.__SNAPSHOT__ = {
+ "generatedAt": "2026-12-29T18:50:27Z",
+ "timezoneNote": "All times recorded by the source are UTC. Morocco local time = UTC+1.",
+ "youtube": {
+  "handle": "seerahlight",
+  "channelId": "UCjimKj7v9d-iPS2ncoLy6RQ",
+  "name": "Seerah Light",
+  "url": "https://www.youtube.com/@seerahlight",
+  "subscribers": 36,
+  "videos": 64,
+  "joined": "Dec 16, 2026",
+  "description": "Seerah Light tells the life of the Prophet Muhammad ﷺ in Arabic and English, with the sources named on screen.",
+  "recent": [
+   {
+    "id": "Gjs64q-6YF0",
+    "title": "عام الحزن: مات عمّه الذي يحميه، وماتت خديجة التي تواسيه | Seerah Light ١٣",
+    "published": "2026-12-29T11:00:24+00:00",
+    "views": 48,
+    "likes": 2,
+    "format": "seerah_ar"
+   },
+   {
+    "id": "GE-DEw-c_P0",
+    "title": "Imam Abu Dawud al-Sijistani: the scholar who chose what a ruling could stand on | Seerah Light",
+    "published": "2026-12-29T10:59:19+00:00",
+    "views": 0,
+    "likes": 0,
+    "format": "scholars"
+   },
+   {
+    "id": "WVcDJ_Tare0",
+    "title": "كلّكم راعٍ — مقتطف من الحلقة العاشرة",
+    "published": "2026-12-29T09:22:39+00:00",
+    "views": 16,
+    "likes": 1,
+    "format": "clip"
+   },
+   {
+    "id": "p9IrERhEbZQ",
+    "title": "جلسة ذكر | سبحان الله 1000 مرة | صدقة جارية",
+    "published": "2026-12-29T06:00:00+00:00",
+    "views": 76,
+    "likes": 1,
+    "format": "dhikr"
+   },
+   {
+    "id": "ZmuwaUtwghc",
+    "title": "He was stoned out of Ta'if. He asked for its children | Seerah Light Ep. 14",
+    "published": "2026-12-29T04:00:13+00:00",
+    "views": 6,
+    "likes": 0,
+    "format": "seerah_en"
+   },
+   {
+    "id": "OkkGxmiW6b8",
+    "title": "الاستعداد لرمضان: أهل البيت — الحلقة 10",
+    "published": "2026-12-28T19:00:48+00:00",
+    "views": 9,
+    "likes": 0,
+    "format": "ramadan"
+   },
+   {
+    "id": "_woLIn1TSfk",
+    "title": "ملك لا يظلم أحدًا عنده: هجرة المسلمين إلى الحبشة | Seerah Light ١٢",
+    "published": "2026-12-28T11:00:34+00:00",
+    "views": 59,
+    "likes": 3,
+    "format": "seerah_ar"
+   },
+   {
+    "id": "kUteaDWUprQ",
+    "title": "جلسة ذكر | لا إله إلا الله 1000 مرة | صدقة جارية",
+    "published": "2026-12-28T06:00:19+00:00",
+    "views": 91,
+    "likes": 1,
+    "format": "dhikr"
+   },
+   {
+    "id": "M1YIgSADw5k",
+    "title": "They hung a boycott in the Kaaba. The parchment ate itself | Seerah Light Ep. 13",
+    "published": "2026-12-28T04:00:00+00:00",
+    "views": 8,
+    "likes": 1,
+    "format": "seerah_en"
+   },
+   {
+    "id": "cRq4vv3V6TU",
+    "title": "Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Light",
+    "published": "2026-12-27T20:00:24+00:00",
+    "views": 0,
+    "likes": 0,
+    "format": "scholars"
+   },
+   {
+    "id": "js_-7fw6MCs",
+    "title": "الاستعداد لرمضان: الطعام والنوم — الحلقة 9",
+    "published": "2026-12-27T19:00:02+00:00",
+    "views": 10,
+    "likes": 0,
+    "format": "ramadan"
+   },
+   {
+    "id": "lVK5ltRTv3I",
+    "title": "لا بيع ولا زواج ولا صلح: كيف حاصرت قريش النبي وقبيلته؟ | Seerah Light ١١",
+    "published": "2026-12-27T11:00:25+00:00",
+    "views": 73,
+    "likes": 2,
+    "format": "seerah_ar"
+   },
+   {
+    "id": "RLFfITp6idg",
+    "title": "القليل الدائم — مقتطف من الحلقة الثامنة",
+    "published": "2026-12-27T09:00:39+00:00",
+    "views": 166,
+    "likes": 4,
+    "format": "clip"
+   },
+   {
+    "id": "HdmEot-5Ikc",
+    "title": "جلسة ذكر | لا حول ولا قوة إلا بالله 1000 مرة | صدقة جارية",
+    "published": "2026-12-27T06:00:21+00:00",
+    "views": 54,
+    "likes": 3,
+    "format": "dhikr"
+   },
+   {
+    "id": "8VmaJXQCEfM",
+    "title": "A king wept, then drew a line in the sand for them | Seerah Light Ep. 12",
+    "published": "2026-12-27T04:00:26+00:00",
+    "views": 19,
+    "likes": 0,
+    "format": "seerah_en"
+   }
+  ],
+  "recentCount": 15,
+  "recentViews": 635,
+  "recentLikes": 18,
+  "engagementRate": 2.83,
+  "avgViews": 42.3,
+  "formats": [
+   {
+    "key": "clip",
+    "n": 2,
+    "avg": 91.0,
+    "sum": 182,
+    "max": 166,
+    "likes": 5
+   },
+   {
+    "key": "dhikr",
+    "n": 3,
+    "avg": 73.7,
+    "sum": 221,
+    "max": 91,
+    "likes": 5
+   },
+   {
+    "key": "seerah_ar",
+    "n": 3,
+    "avg": 60.0,
+    "sum": 180,
+    "max": 73,
+    "likes": 7
+   },
+   {
+    "key": "seerah_en",
+    "n": 3,
+    "avg": 11.0,
+    "sum": 33,
+    "max": 19,
+    "likes": 1
+   },
+   {
+    "key": "ramadan",
+    "n": 2,
+    "avg": 9.5,
+    "sum": 19,
+    "max": 10,
+    "likes": 0
+   },
+   {
+    "key": "scholars",
+    "n": 2,
+    "avg": 0.0,
+    "sum": 0,
+    "max": 0,
+    "likes": 0
+   }
+  ],
+  "hourPerf": [
+   {
+    "hourUtc": 4,
+    "n": 3,
+    "avg": 11.0
+   },
+   {
+    "hourUtc": 6,
+    "n": 3,
+    "avg": 73.7
+   },
+   {
+    "hourUtc": 9,
+    "n": 2,
+    "avg": 91.0
+   },
+   {
+    "hourUtc": 10,
+    "n": 1,
+    "avg": 0.0
+   },
+   {
+    "hourUtc": 11,
+    "n": 3,
+    "avg": 60.0
+   },
+   {
+    "hourUtc": 19,
+    "n": 2,
+    "avg": 9.5
+   },
+   {
+    "hourUtc": 20,
+    "n": 1,
+    "avg": 0.0
+   }
+  ],
+  "videosTab": [
+   {
+    "id": "GE-DEw-c_P0",
+    "title": "Imam Abu Dawud al-Sijistani: the scholar who chose what a ruling could stand on | Seerah Light",
+    "views": 0,
+    "age": "7h ago",
+    "format": "scholars"
+   },
+   {
+    "id": "p9IrERhEbZQ",
+    "title": "جلسة ذكر | سبحان الله 1000 مرة | صدقة جارية",
+    "views": 76,
+    "age": "12h ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "OkkGxmiW6b8",
+    "title": "الاستعداد لرمضان: أهل البيت — الحلقة 10",
+    "views": 10,
+    "age": "23h ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "kUteaDWUprQ",
+    "title": "جلسة ذكر | لا إله إلا الله 1000 مرة | صدقة جارية",
+    "views": 97,
+    "age": "1d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "cRq4vv3V6TU",
+    "title": "Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Light",
+    "views": 0,
+    "age": "1d ago",
+    "format": "scholars"
+   },
+   {
+    "id": "js_-7fw6MCs",
+    "title": "الاستعداد لرمضان: الطعام والنوم — الحلقة 9",
+    "views": 10,
+    "age": "1d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "HdmEot-5Ikc",
+    "title": "جلسة ذكر | لا حول ولا قوة إلا بالله 1000 مرة | صدقة جارية",
+    "views": 54,
+    "age": "2d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "r3hCHTtfUi8",
+    "title": "الاستعداد لرمضان: القرآن الذي بُني عليه الشهر — الحلقة 8",
+    "views": 2,
+    "age": "2d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "zVWYm8AZbC8",
+    "title": "جلسة ذكر | الله أكبر 1000 مرة | صدقة جارية",
+    "views": 905,
+    "age": "3d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "-XDzstrTH9s",
+    "title": "Imam al-Bukhari: the scholar who spent sixteen years testing hadith | Seerah Light",
+    "views": 4,
+    "age": "3d ago",
+    "format": "scholars"
+   },
+   {
+    "id": "nqzkBGVlIcE",
+    "title": "جلسة ذكر | اللهم صل على محمد 1000 مرة | صدقة جارية",
+    "views": 178,
+    "age": "4d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "QLwUaxfv01U",
+    "title": "الاستعداد لرمضان: قيام الليل قبل قيام رمضان — الحلقة 7",
+    "views": 8,
+    "age": "4d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "n-6GAda1G2U",
+    "title": "جلسة ذكر | الحمد لله 1000 مرة | صدقة جارية",
+    "views": 43,
+    "age": "5d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "D-fvBOA4rX8",
+    "title": "Imam Ahmad ibn Hanbal: flogged for refusing to say the Quran was created | Seerah Light",
+    "views": 2,
+    "age": "5d ago",
+    "format": "scholars"
+   },
+   {
+    "id": "ny9q7EbUJqM",
+    "title": "الاستعداد لرمضان: القلب الذي يصل نظيفًا — الحلقة 6",
+    "views": 4,
+    "age": "5d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "tvzUTFetpKA",
+    "title": "جلسة ذكر | أستغفر الله 1000 مرة | صدقة جارية",
+    "views": 308,
+    "age": "6d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "syYP_ihm8ts",
+    "title": "الاستعداد لرمضان: صوم اللسان — الحلقة 5",
+    "views": 1,
+    "age": "6d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "_ICd-o_zvV8",
+    "title": "جلسة ذكر | سبحان الله 1000 مرة | صدقة جارية",
+    "views": 134,
+    "age": "7d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "t-G5hvviHSE",
+    "title": "Imam al-Shafi'i: the orphan who wrote down how to read Islamic law | Seerah Light",
+    "views": 4,
+    "age": "7d ago",
+    "format": "scholars"
+   },
+   {
+    "id": "fwLP0S21-Dw",
+    "title": "الاستعداد لرمضان: ما ليس لك — الحلقة 4",
+    "views": 0,
+    "age": "7d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "qQGYRiODko4",
+    "title": "جلسة ذكر | لا إله إلا الله 1000 مرة | صدقة جارية",
+    "views": 521,
+    "age": "8d ago",
+    "format": "dhikr"
+   },
+   {
+    "id": "iuparI1AdaQ",
+    "title": "الاستعداد لرمضان: خطبة آخر يوم من شعبان — الحلقة 3",
+    "views": 5,
+    "age": "8d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "x-PQB08VU9k",
+    "title": "جلسة تسبيح | سبحان الله وبحمده سبحان الله العظيم 1000 مرة",
+    "views": 73,
+    "age": "9d ago",
+    "format": "other"
+   },
+   {
+    "id": "BHX19GgKerI",
+    "title": "Imam Malik: flogged for a fatwa, and the Muwatta that outlived the caliphs | Seerah Light",
+    "views": 2,
+    "age": "9d ago",
+    "format": "scholars"
+   },
+   {
+    "id": "WFCnxI7-QFw",
+    "title": "الاستعداد لرمضان: شعبان النبي ﷺ — الحلقة 2",
+    "views": 4,
+    "age": "9d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "qqn98wpPj_M",
+    "title": "570 AD: an army came to pull down the Kaaba",
+    "views": 17,
+    "age": "10d ago",
+    "format": "other"
+   },
+   {
+    "id": "JZCTzZW8DdU",
+    "title": "الاستعداد لرمضان: كانوا يسألون الله ستة أشهر أن يبلغهم إياه — الحلقة 1",
+    "views": 37,
+    "age": "10d ago",
+    "format": "ramadan"
+   },
+   {
+    "id": "-PK17QZRKZ0",
+    "title": "جلسة صلاة على النبي ﷺ | صلِّ على النبي 1000 مرة",
+    "views": 300,
+    "age": "11d ago",
+    "format": "other"
+   },
+   {
+    "id": "8CUyVr4rKFQ",
+    "title": "جلسة استغفار | استغفر معي 1000 مرة",
+    "views": 130,
+    "age": "11d ago",
+    "format": "other"
+   },
+   {
+    "id": "_7qmi1xFrHo",
+    "title": "Imam Abu Hanifa: the man who built law from reason, and died in a caliph's prison | Seerah Light",
+    "views": 43,
+    "age": "11d ago",
+    "format": "scholars"
+   }
+  ],
+  "source": "youtube.com channel page + public RSS feed",
+  "method": "public pages, no login"
+ },
+ "instagram": {
+  "handle": "lightseerah",
+  "url": "https://www.instagram.com/lightseerah/",
+  "name": "Seerah Light",
+  "followers": 0,
+  "following": 0,
+  "posts": 12,
+  "bio": "سيرة النبي ﷺ كما يرويها مصطفى السباعي: مقتطفات من الكتاب، وصور من مكة قبل قرن، ورقم الصفحة لكل واقعة. الحلقة الكاملة على youtube.com/@seerahlight",
+  "verifiedAt": "2026-12-29T18:49:00Z",
+  "method": "public profile page (logged out)",
+  "sample": [
+   {
+    "date": "2026-12-29",
+    "type": "reel",
+    "url": "https://www.instagram.com/lightseerah/reel/Dhiq0WOhRx5/"
+   },
+   {
+    "date": "2026-12-28",
+    "type": "reel",
+    "url": "https://www.instagram.com/lightseerah/reel/Dhgd3_bhkhB/"
+   },
+   {
+    "date": "2026-12-28",
+    "type": "reel",
+    "url": "https://www.instagram.com/lightseerah/reel/DhgFqyJIAtP/"
+   },
+   {
+    "date": "2026-12-27",
+    "type": "carousel",
+    "url": "https://www.instagram.com/lightseerah/p/DhdzCvzjWVk/"
+   },
+   {
+    "date": "2026-12-27",
+    "type": "reel",
+    "url": "https://www.instagram.com/lightseerah/reel/DhcwjiaRbaz/"
+   },
+   {
+    "date": "2026-12-26",
+    "type": "carousel",
+    "url": "https://www.instagram.com/lightseerah/p/DhbNRbgj1m8/"
+   }
+  ],
+  "note": "Instagram hides likes, views and reach from logged-out visitors; follower and post counts are public."
+ },
+ "competitors": [
+  {
+   "handle": "TowardsEternity",
+   "name": "Towards Eternity",
+   "subscribers": "4.19M",
+   "videos": "1.1K",
+   "url": "https://www.youtube.com/@TowardsEternity",
+   "note": "AI-visual Seerah series, 13 languages"
+  },
+  {
+   "handle": "LearnWithZakaria",
+   "name": "Learn with Zakaria",
+   "subscribers": "6.92M",
+   "videos": "640",
+   "url": "https://www.youtube.com/@LearnWithZakaria",
+   "note": "Arabic Islamic content for children"
+  },
+  {
+   "handle": "YasirQadhi",
+   "name": "Yasir Qadhi",
+   "subscribers": "770K",
+   "videos": "2.8K",
+   "url": "https://www.youtube.com/@YasirQadhi",
+   "note": "English Seerah lecture series"
+  },
+  {
+   "handle": "bayyinah",
+   "name": "Nouman Ali Khan - Bayyinah",
+   "subscribers": "2.88M",
+   "videos": "2.6K",
+   "url": "https://www.youtube.com/@bayyinah",
+   "note": "Quran and Arabic teaching"
+  },
+  {
+   "handle": "assimalhakeem",
+   "name": "Assim al-Hakeem",
+   "subscribers": "n/a",
+   "videos": "n/a",
+   "url": "https://www.youtube.com/@assimalhakeem",
+   "note": "Arabic/English Q&A"
+  }
+ ],
+ "trends": [
+  {
+   "query": "السيرة النبوية",
+   "items": [
+    {
+     "id": "ECJ_PzG2MAw",
+     "title": "هل تعلم؟ | السيرة النبوية  - أسئلة و أجوبة عن حياة الرسول صلى الله عليه وسلم للأطفال – تعلم مع زكريا",
+     "views": "18,495,791 views",
+     "published": "8y ago",
+     "channel": "Learn with Zakaria - تعلم مع زكريا"
+    },
+    {
+     "id": "DW-00ckCAPI",
+     "title": "سيرة النبي محمد - أول سلسلة مصورة بتقنية الذكاء الاصطناعي في العالم! - يا رسول الله | الحلقة 1",
+     "views": "16,510,096 views",
+     "published": "10mo ago",
+     "channel": "Towards Eternity"
+    },
+    {
+     "id": "ye1YsyrETsQ",
+     "title": "ولادة المخلوق الأعظم ! | دين و طين #1",
+     "views": "10,223,540 views",
+     "published": "2y ago",
+     "channel": "الغافري QQQ"
+    },
+    {
+     "id": "LypmSqQyuXo",
+     "title": "The Great Story of the Man Who Wanted to Kill the Prophet (PBUH): Look What Happened When He Saw ...",
+     "views": "9,763,883 views",
+     "published": "2y ago",
+     "channel": "روائع إسلامية"
+    },
+    {
+     "id": "N1YhDV2i9TY",
+     "title": "سيرة رسول الله من غزوة بدر الى فتح الطائف ( بالتفاصيل وكأنك معهم ) | أنس آكشن",
+     "views": "7,227,970 views",
+     "published": "3y ago",
+     "channel": "anas action - أنس آكشن"
+    },
+    {
+     "id": "GxbhpgZrl6w",
+     "title": "Al Urjuza Al Sunniyya | Dhafar Al Ntefat",
+     "views": "6,777,997 views",
+     "published": "6y ago",
+     "channel": "Ayah Channel l قناة آية"
+    },
+    {
+     "id": "LI99lWP1zac",
+     "title": "Prophetic Biography Series - Lesson One - The World Before Islam - Ahmed Amer",
+     "views": "6,934,862 views",
+     "published": "5y ago",
+     "channel": "Ahmed Amer"
+    },
+    {
+     "id": "nyBgFkoJL5s",
+     "title": "السيرة النبوية، قصة النبي ﷺ من ولادته إلى بعثته بتفاصيل رائعة (مقطع مجمع)",
+     "views": "6,292,399 views",
+     "published": "6y ago",
+     "channel": "هاشتاق Hashtag"
+    },
+    {
+     "id": "5mH60vsdUOQ",
+     "title": "سيرة الرسول عليه الصلاة والسلام| بدر المشاري (مؤثر)",
+     "views": "5,929,009 views",
+     "published": "7y ago",
+     "channel": "قناة أواب الإسلامية Awab Alislamia"
+    },
+    {
+     "id": "Qd_Hu8cWF5E",
+     "title": "لحظة اللقاء الأول بين جبريل والرسول ﷺ ! | المخلوق الأعظم #2",
+     "views": "5,855,714 views",
+     "published": "2y ago",
+     "channel": "الغافري QQQ"
+    }
+   ]
+  },
+  {
+   "query": "seerah of the prophet",
+   "items": [
+    {
+     "id": "DW-00ckCAPI",
+     "title": "Life of Prophet Muhammad - The World’s First AI-Visualized Sirah Series! - O Messenger | Ep. 1",
+     "views": "16,510,096 views",
+     "published": "10mo ago",
+     "channel": "Towards Eternity"
+    },
+    {
+     "id": "WEEORXFj-lo",
+     "title": "Prophet Stories In English | Prophet Muhammad (SAW) | Part 1 | Stories Of The Prophets | Quran Story",
+     "views": "7,880,013 views",
+     "published": "9y ago",
+     "channel": "Stories of the Prophets - Quran Stories"
+    },
+    {
+     "id": "zNpV3UqwyDU",
+     "title": "Battle of Badr: Last Words of Abu Jahl - AI Visualized - O Messenger | Ep. 6",
+     "views": "5,548,676 views",
+     "published": "9mo ago",
+     "channel": "Towards Eternity"
+    },
+    {
+     "id": "QbV9WR28GCg",
+     "title": "Battle of the Trench: Jews of Madina Betrayed the Prophet! - AI Visualized - O Messenger | Ep. 8",
+     "views": "5,614,943 views",
+     "published": "9mo ago",
+     "channel": "Towards Eternity"
+    },
+    {
+     "id": "xxnZuAHCAjY",
+     "title": "Prophet Stories In English | Prophet Adam (AS) | Stories Of The Prophets | Quran Stories",
+     "views": "5,265,362 views",
+     "published": "9y ago",
+     "channel": "Stories of the Prophets - Quran Stories"
+    },
+    {
+     "id": "ebeAyx_E7pc",
+     "title": "Epic Conquest of Khaybar Visualized by AI - Ali's Heroic Fight! - O Messenger | Ep. 9",
+     "views": "4,935,700 views",
+     "published": "9mo ago",
+     "channel": "Towards Eternity"
+    },
+    {
+     "id": "dAZPkwAo0lE",
+     "title": "Hamza and Umar (ra) Become Muslims! - AI Visualized - O Messenger | Ep. 3",
+     "views": "4,478,283 views",
+     "published": "10mo ago",
+     "channel": "Towards Eternity"
+    },
+    {
+     "id": "KfDsedlR6F0",
+     "title": "MUHAMMAD: The Last Prophet (Animated Film)",
+     "views": "4,010,293 views",
+     "published": "3y ago",
+     "channel": "Inteam Kids"
+    },
+    {
+     "id": "Qnzam5KcopM",
+     "title": "The Hardest Days of Islam - AI Visualized - O Messenger | Ep. 2",
+     "views": "4,005,795 views",
+     "published": "10mo ago",
+     "channel": "Towards Eternity"
+    },
+    {
+     "id": "f74nV31QXK4",
+     "title": "পর্ব ০১ | সীরাহ | কেমন ছিলেন তিনি | Rain Drops Media",
+     "views": "3,809,904 views",
+     "published": "8y ago",
+     "channel": "Rain Drops Media"
+    }
+   ]
+  },
+  {
+   "query": "قصة النبي محمد",
+   "items": [
+    {
+     "id": "8xXEwqOevBI",
+     "title": "أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمية الحاج & امنة زيتون || استوديو النشامى",
+     "views": "108,709,673 views",
+     "published": "4y ago",
+     "channel": "استوديو النشامى للإنتاج الفني"
+    },
+    {
+     "id": "dNdM6XvK8do",
+     "title": "أغنية محمد نبينا ﷺ | قناة هدهد - Hudhud",
+     "views": "65,727,616 views",
+     "published": "7y ago",
+     "channel": "HudHud"
+    },
+    {
+     "id": "gawdE7G4TPE",
+     "title": "Imam Bukhary’s Life Story - full movie |  حصريا .. فيلم صدق رسول الله | قصة حياة الامام البخاري",
+     "views": "36,120,702 views",
+     "published": "5y ago",
+     "channel": "Cartoonile"
+    },
+    {
+     "id": "YcwgwTUkxsM",
+     "title": "قصة أصحاب الفيل للأطفال - كرتون اطفال اسلامي",
+     "views": "35,161,760 views",
+     "published": "4y ago",
+     "channel": "BelarabyApps - بالعربى نتعلم"
+    },
+    {
+     "id": "ix-330mxhL0",
+     "title": "اول مبارزة في الاسلام غزوة بدر الكبرى | فيلم الرسالة ⚔️📝",
+     "views": "24,206,356 views",
+     "published": "6y ago",
+     "channel": "مرتضى الاسدي mm.kadhim"
+    },
+    {
+     "id": "a7dMWTz_2p8",
+     "title": "أغنية محمد نبينا ﷺ بدون موسيقى | قناة هدهد - Hudhud",
+     "views": "23,741,492 views",
+     "published": "7y ago",
+     "channel": "HudHud"
+    },
+    {
+     "id": "XX8EqcLsHLU",
+     "title": "عمر بن الخطاب - الحلقة 03",
+     "views": "21,377,467 views",
+     "published": "10y ago",
+     "channel": "Qatar Television تلفزيون قطر"
+    },
+    {
+     "id": "Pzr92j0KqDU",
+     "title": "اجمل كلام من سيرة النبي  محمد صل الله عليه وسلم - مع الشيخ بدر المشاري حفظه الله",
+     "views": "19,988,075 views",
+     "published": "10y ago",
+     "channel": "شبكة منابر العلم الإسلامية"
+    },
+    {
+     "id": "ECJ_PzG2MAw",
+     "title": "هل تعلم؟ | السيرة النبوية  - أسئلة و أجوبة عن حياة الرسول صلى الله عليه وسلم للأطفال – تعلم مع زكريا",
+     "views": "18,495,791 views",
+     "published": "8y ago",
+     "channel": "Learn with Zakaria - تعلم مع زكريا"
+    },
+    {
+     "id": "2rVYUcZgeTM",
+     "title": "قصة الامام علي من البداية الى النهاية",
+     "views": "16,112,955 views",
+     "published": "5y ago",
+     "channel": "يوميات واحد عراقي | One Iraqi Diary"
+    }
+   ]
+  }
+ ],
+ "sources": [
+  "https://www.youtube.com/@seerahlight",
+  "https://www.youtube.com/feeds/videos.xml?channel_id=UCjimKj7v9d-iPS2ncoLy6RQ",
+  "https://www.instagram.com/lightseerah/",
+  "https://www.youtube.com/results?search_query=السيرة النبوية"
+ ]
+};</script>
+<script>
+
+/* ===== js/core.js ===== */
+/* Follower Boost AI — core: config, i18n, state, storage, auth, router */
+(function () {
+  'use strict';
+
+  var CFG = {
+    version: '1.0.0',
+    supaUrl: 'https://vnfvbsvcypfcscyckhjw.supabase.co',
+    supaKey: 'sb_publishable_N_8j_qNWarqEJuKnqdm0rQ_VhlsfUbU',
+    snapshot: 'data/snapshot.json',
+    billingEnabled: false,
+    plans: [{ id: 'free', label: 'Free (beta)', price: 0, limits: { accounts: 3 } }],
+    platforms: [
+      { id: 'instagram', name: 'Instagram', icon: '\u25C9', live: 'snapshot' },
+      { id: 'youtube', name: 'YouTube', icon: '\u25B6', live: 'snapshot' },
+      { id: 'tiktok', name: 'TikTok', icon: '\u266A', live: 'manual' },
+      { id: 'facebook', name: 'Facebook', icon: 'f', live: 'manual' },
+      { id: 'x', name: 'X', icon: '\u2715', live: 'manual' }
+    ]
+  };
+
+  var S = {
+    lang: 'fr', session: null, user: null, guest: false,
+    snap: null, snapAt: null, snapErr: null,
+    state: null, view: 'dashboard', busy: false, boot: true
+  };
+
+  /* ---------------- i18n ---------------- */
+  var I18N = {
+    fr: {
+      'app.name': 'Follower Boost AI',
+      'app.tag': 'Moteur de croissance — analyse seulement',
+      'auth.signin': 'Connexion', 'auth.signup': 'Créer un compte',
+      'auth.email': 'E-mail', 'auth.password': 'Mot de passe',
+      'auth.submit.in': 'Se connecter', 'auth.submit.up': 'Créer mon compte',
+      'auth.guest': 'Voir la démo sans compte',
+      'auth.check': 'Compte créé. Ouvrez le lien de confirmation envoyé à votre e-mail, puis connectez-vous.',
+      'auth.pitch.title': 'Comprenez ce qui bloque votre croissance.',
+      'auth.pitch.body': 'Analyse du compte, de la niche, des concurrents, des hashtags et des heures de publication. Des chiffres réels, et un plan clair — sans jamais toucher à votre compte.',
+      'auth.p1': 'Aucune action automatisée : pas de follow, pas de commentaire, pas de message.',
+      'auth.p2': 'Données publiques uniquement, horodatées et vérifiables.',
+      'auth.p3': 'Français et arabe, pensé pour le mobile.',
+      'auth.legal': 'En créant un compte, vous acceptez que nous stockions vos analyses pour votre compte uniquement.',
+      'auth.err.required': 'E-mail et mot de passe requis.',
+      'auth.err.pw': 'Mot de passe trop court (6 caractères minimum).',
+      'nav.dashboard': 'Tableau de bord', 'nav.analysis': 'Analyse', 'nav.competitors': 'Concurrence',
+      'nav.trends': 'Tendances', 'nav.ideas': 'Idées', 'nav.campaign': 'Campagne', 'nav.settings': 'Réglages',
+      'onb.title': 'Ajouter un compte', 'onb.step1': 'Plateforme', 'onb.step2': 'Compte et objectif', 'onb.step3': 'Lancer',
+      'onb.platform': 'Choisissez la plateforme', 'onb.url': 'URL du compte',
+      'onb.target': 'Objectif de nouveaux abonnés', 'onb.continue': 'Continuer', 'onb.back': 'Retour',
+      'onb.start': 'LANCER LA CROISSANCE', 'onb.summary': 'Récapitulatif',
+      'onb.err.url': 'URL invalide. Exemple : https://www.instagram.com/moncompte/',
+      'onb.err.target': 'Indiquez un objectif supérieur à zéro.',
+      'onb.manual': 'Nombre d\u2019abonnés actuel (relevé par vous)',
+      'onb.manual.hint': 'Nous ne lisons pas encore ce compte automatiquement. Entrez le chiffre affiché sur votre profil ; il servira de point de départ.',
+      'dash.title': 'Tableau de bord', 'dash.refresh': 'Actualiser', 'dash.followers': 'Abonnés',
+      'dash.today': 'Nouveaux aujourd\u2019hui', 'dash.week': 'Cette semaine', 'dash.month': 'Ce mois',
+      'dash.engagement': 'Taux d\u2019engagement', 'dash.views': 'Vues moyennes', 'dash.posts': 'Publications',
+      'dash.growth': 'Historique de croissance', 'dash.campaign': 'Campagne',
+      'dash.top': 'Meilleur contenu', 'dash.bottom': 'Contenu le plus faible', 'dash.alerts': 'Alertes',
+      'dash.nodata': 'Aucune donnée pour le moment.', 'dash.verified': 'Vérifié le',
+      'dash.guest': 'Mode démo : créez un compte pour enregistrer vos analyses.',
+      'dash.goal': 'Objectif', 'dash.remaining': 'restants', 'dash.pace': 'Rythme actuel',
+      'dash.eta': 'Date estimée', 'dash.dailyNeed': 'Gain quotidien nécessaire',
+      'analysis.title': 'Analyse du compte', 'analysis.niche': 'Niche détectée', 'analysis.confidence': 'Confiance',
+      'analysis.scores': 'Notes', 'analysis.strengths': 'Points forts', 'analysis.weak': 'Points faibles',
+      'analysis.diagnosis': 'Diagnostic', 'analysis.formats': 'Performance par format',
+      'analysis.times': 'Heures de publication', 'analysis.hour': 'Heure (UTC)', 'analysis.avgviews': 'Vues moy.',
+      'analysis.cadence': 'Rythme de publication', 'analysis.perweek': 'par semaine',
+      'analysis.source': 'Source', 'analysis.method': 'Méthode',
+      'comp.title': 'Concurrence', 'comp.subs': 'Abonnés', 'comp.videos': 'Vidéos', 'comp.note': 'Repère',
+      'comp.gap': 'Écart à combler', 'comp.you': 'Vous',
+      'trends.title': 'Tendances et hashtags', 'trends.query': 'Requête', 'trends.top': 'Vidéos les plus vues',
+      'trends.hashtags': 'Jeux de hashtags', 'trends.note': 'Hashtags proposés par notre moteur pour cette niche, pas des volumes mesurés.',
+      'ideas.title': 'Idées de contenu', 'ideas.gen': 'Générer des idées', 'ideas.hook': 'Accroche',
+      'ideas.caption': 'Légende', 'ideas.why': 'Pourquoi', 'ideas.slot': 'Créneau conseillé', 'ideas.copy': 'Copier',
+      'ideas.copied': 'Copié',
+      'camp.title': 'Réglages de la campagne', 'camp.target': 'Objectif d\u2019abonnés',
+      'camp.duration': 'Durée (jours)', 'camp.daily': 'Objectif quotidien', 'camp.audience': 'Audience cible',
+      'camp.geo': 'Zone géographique', 'camp.lang': 'Langue du contenu', 'camp.cat': 'Catégorie',
+      'camp.budget': 'Budget (optionnel)', 'camp.budget.off': 'Désactivé — aucune dépense, aucun moyen de paiement.',
+      'camp.save': 'Enregistrer', 'camp.saved': 'Campagne enregistrée.',
+      'set.title': 'Réglages', 'set.lang': 'Langue de l\u2019interface', 'set.account': 'Compte',
+      'set.signout': 'Se déconnecter', 'set.data': 'Sources de données', 'set.billing': 'Abonnement',
+      'set.billing.off': 'Gratuit pendant la phase de test. Aucun paiement activé.',
+      'set.danger': 'Supprimer mes données', 'set.deleted': 'Données supprimées.',
+      'set.confirm': 'Confirmer ? Cliquez à nouveau.',
+      'common.loading': 'Chargement…', 'common.error': 'Erreur', 'common.retry': 'Réessayer',
+      'common.none': 'Aucun', 'common.of': 'sur', 'common.close': 'Fermer', 'common.all': 'Tout',
+      'common.total': 'Total', 'common.or': 'ou', 'common.day': 'jour', 'common.days': 'jours', 'common.yes': 'Oui', 'common.no': 'Non',
+      'common.estimate': 'estimation', 'common.verified': 'vérifié', 'common.manual': 'saisie manuelle',
+      'fmt.dhikr': 'Dhikr', 'fmt.clip': 'Extrait', 'fmt.seerah_ar': 'Sîra (arabe)', 'fmt.seerah_en': 'Sîra (anglais)',
+      'fmt.ramadan': 'Ramadan', 'fmt.scholars': 'Savants', 'fmt.other': 'Autre',
+      'err.net': 'Connexion impossible. Vérifiez votre réseau puis réessayez.',
+      'err.auth': 'Identifiants incorrects.',
+      'err.snapshot': 'Données indisponibles pour le moment.',
+      'err.session': 'Session expirée. Reconnectez-vous.'
+    },
+    ar: {
+      'app.name': 'Follower Boost AI',
+      'app.tag': 'محرك النمو — تحليل فقط',
+      'auth.signin': 'تسجيل الدخول', 'auth.signup': 'إنشاء حساب',
+      'auth.email': 'البريد الإلكتروني', 'auth.password': 'كلمة السر',
+      'auth.submit.in': 'دخول', 'auth.submit.up': 'أنشئ حسابي',
+      'auth.guest': 'شاهد العرض بدون حساب',
+      'auth.check': 'أُنشئ الحساب. افتح رابط التأكيد الذي وصلك في البريد، ثم سجّل الدخول.',
+      'auth.pitch.title': 'اعرف ما يمنع حسابك من النمو.',
+      'auth.pitch.body': 'تحليل الحساب والمجال والمنافسين والهاشتاغ وأفضل أوقات النشر. أرقام حقيقية وخطة واضحة — بدون أي تدخل في حسابك.',
+      'auth.p1': 'لا أتمتة إطلاقاً: لا متابعة، لا تعليق، لا رسائل.',
+      'auth.p2': 'بيانات عامة فقط، موقّتة وقابلة للتحقق.',
+      'auth.p3': 'بالفرنسية والعربية، مصمّم للهاتف.',
+      'auth.legal': 'بإنشاء حساب، توافق على تخزين تحليلاتك لحسابك وحده.',
+      'auth.err.required': 'البريد وكلمة السر مطلوبان.',
+      'auth.err.pw': 'كلمة السر قصيرة (6 أحرف على الأقل).',
+      'nav.dashboard': 'لوحة التحكم', 'nav.analysis': 'التحليل', 'nav.competitors': 'المنافسون',
+      'nav.trends': 'الترند', 'nav.ideas': 'الأفكار', 'nav.campaign': 'الحملة', 'nav.settings': 'الإعدادات',
+      'onb.title': 'إضافة حساب', 'onb.step1': 'المنصة', 'onb.step2': 'الحساب والهدف', 'onb.step3': 'الانطلاق',
+      'onb.platform': 'اختر المنصة', 'onb.url': 'رابط الحساب',
+      'onb.target': 'هدف المتابعين الجدد', 'onb.continue': 'متابعة', 'onb.back': 'رجوع',
+      'onb.start': 'ابدأ النمو', 'onb.summary': 'الملخص',
+      'onb.err.url': 'رابط غير صحيح. مثال: https://www.instagram.com/moncompte/',
+      'onb.err.target': 'أدخل هدفاً أكبر من صفر.',
+      'onb.manual': 'عدد المتابعين الحالي (تسجّله أنت)',
+      'onb.manual.hint': 'لا نقرأ هذا الحساب تلقائياً بعد. أدخل الرقم الظاهر في ملفك، وسيكون نقطة البداية.',
+      'dash.title': 'لوحة التحكم', 'dash.refresh': 'تحديث', 'dash.followers': 'المتابعون',
+      'dash.today': 'جدد اليوم', 'dash.week': 'هذا الأسبوع', 'dash.month': 'هذا الشهر',
+      'dash.engagement': 'نسبة التفاعل', 'dash.views': 'متوسط المشاهدات', 'dash.posts': 'المنشورات',
+      'dash.growth': 'تاريخ النمو', 'dash.campaign': 'الحملة',
+      'dash.top': 'أفضل محتوى', 'dash.bottom': 'أضعف محتوى', 'dash.alerts': 'تنبيهات',
+      'dash.nodata': 'لا توجد بيانات بعد.', 'dash.verified': 'تم التحقق',
+      'dash.guest': 'وضع العرض: أنشئ حساباً لحفظ تحليلاتك.',
+      'dash.goal': 'الهدف', 'dash.remaining': 'متبقٍ', 'dash.pace': 'الوتيرة الحالية',
+      'dash.eta': 'التاريخ المتوقع', 'dash.dailyNeed': 'المكسب اليومي المطلوب',
+      'analysis.title': 'تحليل الحساب', 'analysis.niche': 'المجال المكتشف', 'analysis.confidence': 'الثقة',
+      'analysis.scores': 'النقاط', 'analysis.strengths': 'نقاط القوة', 'analysis.weak': 'نقاط الضعف',
+      'analysis.diagnosis': 'التشخيص', 'analysis.formats': 'الأداء حسب الشكل',
+      'analysis.times': 'أوقات النشر', 'analysis.hour': 'الساعة (UTC)', 'analysis.avgviews': 'متوسط المشاهدات',
+      'analysis.cadence': 'وتيرة النشر', 'analysis.perweek': 'في الأسبوع',
+      'analysis.source': 'المصدر', 'analysis.method': 'الطريقة',
+      'comp.title': 'المنافسون', 'comp.subs': 'المتابعون', 'comp.videos': 'الفيديوهات', 'comp.note': 'المرجع',
+      'comp.gap': 'الفارق المطلوب', 'comp.you': 'أنت',
+      'trends.title': 'الترند والهاشتاغ', 'trends.query': 'البحث', 'trends.top': 'الفيديوهات الأكثر مشاهدة',
+      'trends.hashtags': 'مجموعات الهاشتاغ', 'trends.note': 'هاشتاغات يقترحها المحرك لهذا المجال، وليست أرقاماً مقيسة.',
+      'ideas.title': 'أفكار المحتوى', 'ideas.gen': 'توليد أفكار', 'ideas.hook': 'الجاذب',
+      'ideas.caption': 'الكابسيون', 'ideas.why': 'لماذا', 'ideas.slot': 'الوقت المقترح', 'ideas.copy': 'نسخ',
+      'ideas.copied': 'تم النسخ',
+      'camp.title': 'إعدادات الحملة', 'camp.target': 'هدف المتابعين',
+      'camp.duration': 'المدة (أيام)', 'camp.daily': 'الهدف اليومي', 'camp.audience': 'الجمهور المستهدف',
+      'camp.geo': 'النطاق الجغرافي', 'camp.lang': 'لغة المحتوى', 'camp.cat': 'الفئة',
+      'camp.budget': 'الميزانية (اختياري)', 'camp.budget.off': 'معطّلة — لا مصاريف ولا وسيلة دفع.',
+      'camp.save': 'حفظ', 'camp.saved': 'تم حفظ الحملة.',
+      'set.title': 'الإعدادات', 'set.lang': 'لغة الواجهة', 'set.account': 'الحساب',
+      'set.signout': 'تسجيل الخروج', 'set.data': 'مصادر البيانات', 'set.billing': 'الاشتراك',
+      'set.billing.off': 'مجاني في مرحلة التجربة. لا يوجد أي دفع مفعّل.',
+      'set.danger': 'حذف بياناتي', 'set.deleted': 'تم حذف البيانات.',
+      'set.confirm': 'تأكيد؟ اضغط مرة أخرى.',
+      'common.loading': 'جار التحميل…', 'common.error': 'خطأ', 'common.retry': 'إعادة المحاولة',
+      'common.none': 'لا شيء', 'common.of': 'من', 'common.close': 'إغلاق', 'common.all': 'الكل',
+      'common.total': 'المجموع', 'common.or': 'أو', 'common.day': 'يوم', 'common.days': 'أيام', 'common.yes': 'نعم', 'common.no': 'لا',
+      'common.estimate': 'تقدير', 'common.verified': 'مُتحقَّق', 'common.manual': 'إدخال يدوي',
+      'fmt.dhikr': 'ذكر', 'fmt.clip': 'مقتطف', 'fmt.seerah_ar': 'السيرة (عربية)', 'fmt.seerah_en': 'السيرة (إنجليزية)',
+      'fmt.ramadan': 'رمضان', 'fmt.scholars': 'العلماء', 'fmt.other': 'أخرى',
+      'err.net': 'تعذّر الاتصال. تحقق من الشبكة ثم أعد المحاولة.',
+      'err.auth': 'بيانات الدخول غير صحيحة.',
+      'err.snapshot': 'البيانات غير متاحة الآن.',
+      'err.session': 'انتهت الجلسة. سجّل الدخول من جديد.'
+    }
+  };
+
+  function t(k) {
+    var d = I18N[S.lang] || I18N.fr;
+    return d[k] != null ? d[k] : (I18N.fr[k] != null ? I18N.fr[k] : k);
+  }
+
+  /* ---------------- helpers ---------------- */
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function nf(n) {
+    if (n == null || isNaN(n)) return '—';
+    return Number(n).toLocaleString(S.lang === 'ar' ? 'ar-MA' : 'fr-FR');
+  }
+  function compact(n) {
+    n = Number(n) || 0;
+    if (n >= 1e6) return (n / 1e6).toFixed(n >= 1e7 ? 0 : 2) + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(n >= 1e4 ? 0 : 1) + 'K';
+    return String(n);
+  }
+  function pct(x, d) { return (isFinite(x) ? x.toFixed(d == null ? 1 : d) : '0') + '%'; }
+  function dateStr(iso) {
+    if (!iso) return '—';
+    var d = new Date(iso);
+    if (isNaN(d)) return '—';
+    return d.toLocaleDateString(S.lang === 'ar' ? 'ar-MA' : 'fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+  }
+  function timeStr(iso) {
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    return d.toLocaleTimeString(S.lang === 'ar' ? 'ar-MA' : 'fr-FR', { hour: '2-digit', minute: '2-digit' });
+  }
+  function daysBetween(a, b) { return Math.max(0, Math.round((b - a) / 86400000)); }
+  function todayKey() { return new Date().toISOString().slice(0, 10); }
+
+  var toastTimer = null;
+  function toast(msg, bad) {
+    var n = document.getElementById('toast');
+    if (!n) { n = document.createElement('div'); n.id = 'toast'; document.body.appendChild(n); }
+    n.className = 'toast' + (bad ? ' bad' : '');
+    n.textContent = msg;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { n.remove(); }, 4200);
+  }
+
+  /* ---------------- storage ---------------- */
+  var LS = {
+    get: function (k, dflt) {
+      try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : dflt; } catch (e) { return dflt; }
+    },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+
+  /* ---------------- supabase auth ---------------- */
+  function ApiError(msg, status, body) { this.name = 'ApiError'; this.message = msg; this.status = status; this.body = body; }
+  ApiError.prototype = Object.create(Error.prototype);
+
+  function supa(path, opts) {
+    opts = opts || {};
+    var headers = { apikey: CFG.supaKey, 'Content-Type': 'application/json' };
+    if (opts.token) headers.Authorization = 'Bearer ' + opts.token;
+    return fetch(CFG.supaUrl + path, {
+      method: opts.method || 'GET',
+      headers: headers,
+      body: opts.body ? JSON.stringify(opts.body) : undefined
+    }).then(function (res) {
+      return res.text().then(function (txt) {
+        var json = null;
+        try { json = txt ? JSON.parse(txt) : null; } catch (e) { json = { raw: txt }; }
+        if (!res.ok) {
+          var m = (json && (json.msg || json.error_description || json.message || json.error)) || ('HTTP ' + res.status);
+          throw new ApiError(m, res.status, json);
+        }
+        return json;
+      });
+    }, function () { throw new ApiError(t('err.net'), 0, null); });
+  }
+
+  var Auth = {
+    session: function () { return S.session; },
+    isAuthed: function () { return !!(S.session && S.session.access_token); },
+    save: function (sess) {
+      S.session = sess;
+      if (sess) LS.set('fba.session', sess); else LS.del('fba.session');
+    },
+    restore: function () {
+      var s = LS.get('fba.session', null);
+      if (s && s.access_token && s.expires_at && s.expires_at > Date.now() / 1000 + 30) { S.session = s; S.user = s.user; return Promise.resolve(s); }
+      if (s && s.refresh_token) {
+        return supa('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: s.refresh_token } })
+          .then(function (r) { Auth.save(normalize(r)); S.user = S.session.user; return S.session; })
+          .catch(function () { Auth.save(null); return null; });
+      }
+      return Promise.resolve(null);
+    },
+    signup: function (email, password) {
+      return supa('/auth/v1/signup', { method: 'POST', body: { email: email, password: password, data: { lang: S.lang } } })
+        .then(function (r) {
+          if (r && r.access_token) { Auth.save(normalize(r)); S.user = S.session.user; return { confirmed: true }; }
+          return { confirmed: false };
+        });
+    },
+    login: function (email, password) {
+      return supa('/auth/v1/token?grant_type=password', { method: 'POST', body: { email: email, password: password } })
+        .then(function (r) { Auth.save(normalize(r)); S.user = S.session.user; return S.session; });
+    },
+    logout: function () {
+      var tok = S.session && S.session.access_token;
+      Auth.save(null); S.user = null; S.state = null;
+      if (tok) return supa('/auth/v1/logout', { method: 'POST', token: tok }).catch(function () {});
+      return Promise.resolve();
+    },
+    user: function () {
+      if (!S.session) return Promise.reject(new ApiError(t('err.session'), 401));
+      return supa('/auth/v1/user', { token: S.session.access_token }).then(function (u) { S.user = u; return u; });
+    },
+    putMeta: function (data) {
+      if (!S.session) return Promise.reject(new ApiError(t('err.session'), 401));
+      return supa('/auth/v1/user', { method: 'PUT', token: S.session.access_token, body: { data: data } });
+    }
+  };
+  function normalize(r) {
+    return {
+      access_token: r.access_token,
+      refresh_token: r.refresh_token,
+      expires_at: r.expires_at || Math.floor(Date.now() / 1000) + (r.expires_in || 3600),
+      user: r.user
+    };
+  }
+
+  /* ---------------- user state ---------------- */
+  function blankState() {
+    return {
+      v: 1, createdAt: new Date().toISOString(), accounts: [], activeId: null,
+      settings: { lang: S.lang, audience: '', geo: 'Maroc', contentLang: 'ar', category: '', budget: null },
+      lang: S.lang
+    };
+  }
+  var Store = {
+    load: function () {
+      if (S.state) return S.state;
+      var local = LS.get('fba.state', null);
+      var meta = S.user && S.user.user_metadata && S.user.user_metadata.fba;
+      S.state = meta || local || blankState();
+      return S.state;
+    },
+    save: function () {
+      if (!S.state) return Promise.resolve();
+      LS.set('fba.state', S.state);
+      if (!Auth.isAuthed()) return Promise.resolve();
+      var payload = {}; payload.fba = S.state;
+      return Auth.putMeta(payload).then(function (u) { if (u) S.user = u; return true; })
+        .catch(function (e) { if (e && e.status === 401) toast(t('err.session'), true); return false; });
+    },
+    reset: function () {
+      S.state = blankState(); LS.set('fba.state', S.state);
+      return Store.save();
+    }
+  };
+
+  /* ---------------- snapshot ---------------- */
+  function loadSnapshot(force) {
+    if (window.__SNAPSHOT__) {
+      S.snap = window.__SNAPSHOT__;
+      S.snapAt = S.snap.generatedAt || new Date().toISOString();
+      S.snapErr = null;
+      return Promise.resolve(S.snap);
+    }
+    var url = CFG.snapshot + (force ? ('?v=' + Date.now()) : '');
+    return fetch(url, { cache: force ? 'no-store' : 'default' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (j) {
+        S.snap = j; S.snapAt = j.generatedAt || new Date().toISOString(); S.snapErr = null;
+        return j;
+      })
+      .catch(function (e) {
+        S.snapErr = e.message || t('err.snapshot');
+        var cached = LS.get('fba.snap', null);
+        if (cached) { S.snap = cached; S.snapAt = cached.generatedAt; }
+        return S.snap;
+      });
+  }
+
+  /* ---------------- router ---------------- */
+  var ROUTES = ['dashboard', 'analysis', 'competitors', 'trends', 'ideas', 'campaign', 'settings', 'onboarding'];
+  function parseHash() {
+    var h = (location.hash || '').replace(/^#\/?/, '');
+    if (!h) return null;
+    return ROUTES.indexOf(h) >= 0 ? h : null;
+  }
+  function go(view) {
+    if (location.hash === '#/' + view) { render(); return; }
+    location.hash = '#/' + view;
+  }
+  function render() {
+    var app = document.getElementById('app');
+    if (!app) return;
+    document.documentElement.lang = S.lang;
+    document.documentElement.dir = S.lang === 'ar' ? 'rtl' : 'ltr';
+    if (!Auth.isAuthed() && !S.guest) { app.innerHTML = App.views.auth(); return; }
+    var v = parseHash() || S.view;
+    if (!S.state) Store.load();
+    if (!S.state.accounts.length && v !== 'onboarding' && v !== 'settings') {
+      S.view = 'onboarding'; app.innerHTML = App.views.shell(App.views.onboarding()); return;
+    }
+    S.view = v;
+    var body = App.views[v] ? App.views[v]() : App.views.dashboard();
+    app.innerHTML = App.views.shell(body);
+    if (App.afterRender) App.afterRender(v);
+  }
+  function rerender() { render(); }
+
+  window.addEventListener('hashchange', function () { render(); });
+
+  window.App = {
+    CFG: CFG, S: S, t: t, esc: esc, nf: nf, compact: compact, pct: pct,
+    dateStr: dateStr, timeStr: timeStr, daysBetween: daysBetween, todayKey: todayKey,
+    toast: toast, LS: LS, Auth: Auth, Store: Store, supa: supa, ApiError: ApiError,
+    loadSnapshot: loadSnapshot, go: go, render: render, rerender: rerender,
+    views: {}, engine: {}, blankState: blankState, normalize: normalize
+  };
+})();
+
+/* ===== js/engine.js ===== */
+/* Follower Boost AI — moteur d'analyse (aucune action sur les comptes) */
+(function () {
+  'use strict';
+  var A = window.App, t = A.t;
+  function L(o) { return o == null ? '' : (A.S.lang === 'ar' ? (o.ar || o.fr || '') : (o.fr || o.ar || '')); }
+
+  /* ---------- URL / handle ---------- */
+  function parseAccountUrl(platform, url) {
+    var raw = String(url || '').trim();
+    if (!raw) return null;
+    if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw.replace(/^\/+/, '');
+    var u;
+    try { u = new URL(raw); } catch (e) { return null; }
+    var host = u.hostname.replace(/^www\./, '').toLowerCase();
+    var parts = u.pathname.split('/').filter(Boolean);
+    var handle = '';
+    var ok = true;
+    if (platform === 'instagram') {
+      ok = /instagram\.com$/.test(host);
+      handle = (parts[0] || '').replace(/^@/, '');
+      if (['p', 'reel', 'reels', 'stories', 'explore', 'accounts'].indexOf(handle) >= 0) ok = false;
+    } else if (platform === 'youtube') {
+      ok = /(youtube\.com|youtu\.be)$/.test(host);
+      if (parts[0] === 'channel') handle = parts[1] || '';
+      else if (parts[0] && parts[0].charAt(0) === '@') handle = parts[0];
+      else if (parts[0] === 'c' || parts[0] === 'user') handle = '@' + (parts[1] || '');
+      else handle = parts[0] ? '@' + parts[0] : '';
+    } else if (platform === 'tiktok') {
+      ok = /tiktok\.com$/.test(host);
+      handle = (parts[0] || '').replace(/^@/, '');
+    } else if (platform === 'facebook') {
+      ok = /facebook\.com$/.test(host);
+      handle = parts[0] || '';
+    } else if (platform === 'x') {
+      ok = /(x\.com|twitter\.com)$/.test(host);
+      handle = (parts[0] || '').replace(/^@/, '');
+    }
+    if (!ok || !handle) return null;
+    return { platform: platform, handle: handle, url: u.href.replace(/\/$/, '') };
+  }
+
+  function findSnapshotAccount(platform, handle) {
+    var s = A.S.snap;
+    if (!s || !handle) return null;
+    var h = String(handle).replace(/^@/, '').toLowerCase();
+    if (platform === 'instagram' && s.instagram && String(s.instagram.handle).toLowerCase() === h) return s.instagram;
+    if (platform === 'youtube' && s.youtube) {
+      var yh = String(s.youtube.handle).replace(/^@/, '').toLowerCase();
+      if (yh === h || (s.youtube.channelId && h === String(s.youtube.channelId).toLowerCase())) return s.youtube;
+    }
+    return null;
+  }
+
+  /* ---------- niche ---------- */
+  var NICHE_RULES = [
+    { key: 'seerah', fr: 'Histoire islamique / Sîra', ar: 'التاريخ الإسلامي / السيرة', words: ['seerah', 'sira', 'prophet', 'السيرة', 'النبي', 'الرسول', 'محمد', 'sahaba', 'الصحابة'] },
+    { key: 'quran', fr: 'Coran et récitation', ar: 'القرآن والتلاوة', words: ['quran', 'coran', 'القرآن', 'tajweed', 'تجويد', 'recitation'] },
+    { key: 'dhikr', fr: 'Dhikr et invocations', ar: 'الذكر والأدعية', words: ['dhikr', 'ذكر', 'أذكار', 'dua', 'دعاء', 'salawat', 'صلوات'] },
+    { key: 'kids', fr: 'Éducation religieuse enfants', ar: 'تعليم ديني للأطفال', words: ['kids', 'أطفال', 'children', 'تعلم', 'learn'] },
+    { key: 'fiqh', fr: 'Fiqh et fatwas', ar: 'الفقه والفتاوى', words: ['fiqh', 'fatwa', 'فتوى', 'حكم', 'ruling', 'scholar', 'العلماء'] }
+  ];
+
+  function detectNiche(acc, snap) {
+    var text = '';
+    if (snap) {
+      if (snap.bio) text += ' ' + snap.bio;
+      if (snap.description) text += ' ' + snap.description;
+      (snap.recent || []).forEach(function (v) { text += ' ' + (v.title || ''); });
+    }
+    if (acc && acc.handle) text += ' ' + acc.handle;
+    text = text.toLowerCase();
+    var best = null, bestHits = 0;
+    NICHE_RULES.forEach(function (r) {
+      var hits = 0;
+      r.words.forEach(function (w) { if (text.indexOf(String(w).toLowerCase()) >= 0) hits++; });
+      if (hits > bestHits) { best = r; bestHits = hits; }
+    });
+    if (!best) return { key: 'other', fr: 'Généraliste', ar: 'عام', confidence: 0, hits: 0 };
+    var conf = Math.min(95, 35 + bestHits * 15);
+    return { key: best.key, fr: best.fr, ar: best.ar, confidence: conf, hits: bestHits };
+  }
+
+  /* ---------- format & timing ---------- */
+  function fmtKey(title) {
+    var s = String(title || '');
+    if (s.indexOf('جلسة ذكر') >= 0) return 'dhikr';
+    if (s.indexOf('الاستعداد لرمضان') >= 0) return 'ramadan';
+    if (s.indexOf('مقتطف') >= 0) return 'clip';
+    if (/^Imam /.test(s)) return 'scholars';
+    if (s.indexOf('Seerah Light') >= 0 && /[\u0660-\u0669]/.test(s)) return 'seerah_ar';
+    if (s.indexOf('Seerah Light') >= 0) return 'seerah_en';
+    return 'other';
+  }
+
+  function formats(videos) {
+    var map = {};
+    (videos || []).forEach(function (v) {
+      var k = v.format || fmtKey(v.title);
+      if (!map[k]) map[k] = { key: k, n: 0, sum: 0, max: 0, likes: 0 };
+      map[k].n++; map[k].sum += (v.views || 0); map[k].likes += (v.likes || 0);
+      map[k].max = Math.max(map[k].max, v.views || 0);
+    });
+    return Object.keys(map).map(function (k) {
+      var o = map[k]; o.avg = o.n ? o.sum / o.n : 0; return o;
+    }).sort(function (a, b) { return b.avg - a.avg; });
+  }
+
+  function times(videos) {
+    var map = {};
+    (videos || []).forEach(function (v) {
+      if (!v.published) return;
+      var h = parseInt(String(v.published).slice(11, 13), 10);
+      if (isNaN(h)) return;
+      if (!map[h]) map[h] = { hour: h, n: 0, sum: 0 };
+      map[h].n++; map[h].sum += (v.views || 0);
+    });
+    return Object.keys(map).map(function (h) {
+      var o = map[h]; o.avg = o.sum / o.n; return o;
+    }).sort(function (a, b) { return b.avg - a.avg; });
+  }
+
+  function bestSlots(videos) {
+    var ts = times(videos).filter(function (x) { return x.n >= 2; });
+    var top = ts.slice(0, 3).map(function (x) {
+      return { hour: x.hour, avg: Math.round(x.avg), n: x.n };
+    });
+    return top;
+  }
+
+  /* ---------- scores ---------- */
+  function analyze(acc, snap) {
+    var yt = snap && snap.youtube ? snap.youtube : null;
+    var ig = snap && snap.instagram ? snap.instagram : null;
+    var out = {
+      platform: acc.platform, handle: acc.handle, niche: detectNiche(acc, yt || ig),
+      hasData: !!(yt || ig), scores: {}, findings: [], kpis: {}, formats: [], slots: [], source: null
+    };
+    if (yt) {
+      var vids = yt.recent || [];
+      var views = yt.recentViews || vids.reduce(function (a, v) { return a + (v.views || 0); }, 0);
+      var likes = yt.recentLikes || vids.reduce(function (a, v) { return a + (v.likes || 0); }, 0);
+      var subs = yt.subscribers || 0;
+      var ageDays = 13;
+      if (yt.joined) {
+        var jd = new Date(yt.joined);
+        if (!isNaN(jd)) ageDays = Math.max(1, A.daysBetween(jd, new Date()));
+      }
+      var perWeek = yt.videos ? (yt.videos / ageDays) * 7 : 0;
+      var eng = views ? (100 * likes / views) : 0;
+      var conv = views ? (1000 * subs / views) : 0;
+      var viewsPerSub = subs ? views / subs : 0;
+      out.kpis = {
+        followers: subs, posts: yt.videos, views: views, likes: likes,
+        avgViews: vids.length ? views / vids.length : 0, engagement: eng,
+        cadence: perWeek, ageDays: ageDays, conversionPer1k: conv, viewsPerSub: viewsPerSub,
+        platform: 'youtube', verifiedAt: snap.generatedAt, method: yt.method, source: yt.source
+      };
+      out.formats = formats(vids);
+      out.slots = bestSlots(vids);
+      out.scores = {
+        consistency: clamp(Math.round(perWeek * 12), 0, 100),
+        engagement: clamp(Math.round(eng * 18), 0, 100),
+        reach: clamp(Math.round(viewsPerSub * 25), 0, 100),
+        conversion: clamp(Math.round(conv * 12), 0, 100)
+      };
+      out.findings = ytFindings(yt, out);
+    } else if (ig) {
+      out.kpis = {
+        followers: ig.followers, posts: ig.posts, views: null, likes: null, avgViews: null,
+        engagement: null, cadence: null, ageDays: null, platform: 'instagram',
+        verifiedAt: ig.verifiedAt || snap.generatedAt, method: ig.method, source: ig.url
+      };
+      out.scores = { consistency: null, engagement: null, reach: null, conversion: ig.followers > 0 ? 60 : 0 };
+      out.findings = igFindings(ig);
+    } else {
+      out.findings = [{
+        level: 'warn',
+        fr: 'Aucune donnée publique vérifiée pour ce compte. Le moteur ne fabrique pas de chiffres : ajoutez le nombre d\u2019abonnés actuel pour lancer le plan.',
+        ar: 'لا توجد بيانات عامة متحقَّق منها لهذا الحساب. المحرك لا يختلق أرقاماً: أدخل عدد المتابعين الحالي لبدء الخطة.'
+      }];
+    }
+    var vals = ['consistency', 'engagement', 'reach', 'conversion'].map(function (k) { return out.scores[k]; })
+      .filter(function (v) { return v != null; });
+    out.scores.overall = vals.length ? Math.round(vals.reduce(function (a, b) { return a + b; }, 0) / vals.length) : null;
+    return out;
+  }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, isFinite(v) ? v : 0)); }
+
+  function ytFindings(yt, out) {
+    var f = [];
+    var vids = yt.recent || [];
+    var best = out.formats[0], worst = out.formats[out.formats.length - 1];
+    var ar = vids.filter(function (v) { return (v.format || fmtKey(v.title)) === 'seerah_ar'; });
+    var en = vids.filter(function (v) { return (v.format || fmtKey(v.title)) === 'seerah_en'; });
+    var avgAr = ar.length ? ar.reduce(function (a, v) { return a + v.views; }, 0) / ar.length : 0;
+    var avgEn = en.length ? en.reduce(function (a, v) { return a + v.views; }, 0) / en.length : 0;
+    if (best && worst && best.key !== worst.key) {
+      f.push({
+        level: 'good',
+        fr: 'Le format « ' + t('fmt.' + best.key) + ' » fait ' + Math.round(best.avg) + ' vues en moyenne, contre ' + Math.round(worst.avg) + ' pour « ' + t('fmt.' + worst.key) + ' ».',
+        ar: 'شكل « ' + t('fmt.' + best.key) + ' » يحقق ' + Math.round(best.avg) + ' مشاهدة في المتوسط، مقابل ' + Math.round(worst.avg) + ' لـ« ' + t('fmt.' + worst.key) + ' ».'
+      });
+    }
+    if (avgAr > avgEn * 2 && en.length) {
+      f.push({
+        level: 'bad',
+        fr: 'L\u2019arabe fait ' + Math.round(avgAr) + ' vues, l\u2019anglais ' + Math.round(avgEn) + '. Produire l\u2019anglais en premier coûte du temps pour un retour faible : inversez l\u2019ordre.',
+        ar: 'العربية تحقق ' + Math.round(avgAr) + ' مشاهدة والإنجليزية ' + Math.round(avgEn) + '. إنتاج الإنجليزية أولاً يستهلك الوقت بعائد ضعيف: اعكس الترتيب.'
+      });
+    }
+    if (out.kpis.conversionPer1k < 20) {
+      f.push({
+        level: 'bad',
+        fr: 'Conversion faible : ' + out.kpis.conversionPer1k.toFixed(1) + ' abonnés pour 1 000 vues. Un appel à s\u2019abonner explicite en fin de vidéo change ce chiffre plus vite que n\u2019importe quel hashtag.',
+        ar: 'تحويل ضعيف: ' + out.kpis.conversionPer1k.toFixed(1) + ' مشترك لكل 1000 مشاهدة. طلب الاشتراك صراحة في آخر الفيديو يغيّر هذا الرقم أسرع من أي هاشتاغ.'
+      });
+    }
+    if (out.kpis.cadence >= 20) {
+      f.push({
+        level: 'warn',
+        fr: 'Vous publiez ~' + Math.round(out.kpis.cadence) + ' vidéos par semaine. À ce volume, le goulot n\u2019est pas la production mais la découverte : mieux vaut 3 vidéos très bien titrées que 30 invisibles.',
+        ar: 'تنشر ~' + Math.round(out.kpis.cadence) + ' فيديو أسبوعياً. بهذا الحجم، العائق ليس الإنتاج بل الاكتشاف: 3 فيديوهات بعنوان قوي أفضل من 30 غير مرئي.'
+      });
+    }
+    if (out.kpis.engagement > 0) {
+      f.push({
+        level: out.kpis.engagement >= 2 ? 'good' : 'mid',
+        fr: 'Taux d\u2019engagement de ' + out.kpis.engagement.toFixed(2) + ' % sur les 15 dernières vidéos (' + out.kpis.likes + ' mentions J\u2019aime pour ' + out.kpis.views + ' vues).',
+        ar: 'نسبة تفاعل ' + out.kpis.engagement.toFixed(2) + '٪ على آخر 15 فيديو (' + out.kpis.likes + ' إعجاب مقابل ' + out.kpis.views + ' مشاهدة).'
+      });
+    }
+    return f;
+  }
+
+  function igFindings(ig) {
+    var f = [];
+    if (!ig.followers) {
+      f.push({
+        level: 'bad',
+        fr: 'Le profil affiche ' + ig.followers + ' abonné(s) pour ' + ig.posts + ' publications. Publier sans appel à suivre ni bio qui donne une raison de rester ne convertit pas les vues en abonnés.',
+        ar: 'الملف يظهر ' + ig.followers + ' متابعاً مقابل ' + ig.posts + ' منشوراً. النشر بلا طلب متابعة ولا بايو يعطي سبباً للبقاء لا يحوّل المشاهدات إلى متابعين.'
+      });
+    }
+    f.push({
+      level: 'warn',
+      fr: 'Instagram masque les vues, les mentions J\u2019aime et la portée aux visiteurs non connectés : ces chiffres ne peuvent être lus qu\u2019après connexion du compte.',
+      ar: 'إنستغرام يخفي المشاهدات والإعجابات والوصول عن الزوار غير المسجلين: هذه الأرقام تُقرأ فقط بعد ربط الحساب.'
+    });
+    return f;
+  }
+
+  /* ---------- plan ---------- */
+  function plan(acc, current, target) {
+    current = Number(current) || 0;
+    target = Number(target) || 0;
+    var gap = Math.max(0, target - current);
+    var created = acc && acc.createdAt ? new Date(acc.createdAt) : new Date();
+    var ageDays = Math.max(1, A.daysBetween(created, new Date()));
+    var pace = current / ageDays;
+    var daysAtPace = pace > 0 ? Math.ceil(gap / pace) : null;
+    var duration = Number(acc && acc.duration) || 30;
+    var dailyNeed = gap / duration;
+    var eta = null;
+    if (daysAtPace != null && isFinite(daysAtPace) && daysAtPace < 3650) {
+      eta = new Date(Date.now() + daysAtPace * 86400000);
+    }
+    return {
+      current: current, target: target, gap: gap, pace: pace, ageDays: ageDays,
+      daysAtPace: daysAtPace, eta: eta ? eta.toISOString() : null,
+      dailyNeed: dailyNeed, duration: duration,
+      weekly: Math.ceil(dailyNeed * 7)
+    };
+  }
+
+  /* ---------- competitors ---------- */
+  function competitorRows() {
+    var s = A.S.snap; if (!s || !s.competitors) return [];
+    return s.competitors.map(function (c) {
+      return { name: c.name, handle: c.handle, subs: c.subscribers, videos: c.videos, url: c.url, note: L({ fr: c.note, ar: c.note }) };
+    });
+  }
+
+  /* ---------- hashtags ---------- */
+  var HASHTAGS = {
+    seerah: {
+      ar: ['#السيرة_النبوية', '#سيرة_النبي', '#محمد_صلى_الله_عليه_وسلم', '#مكة_المكرمة', '#قصص_الأنبياء', '#دروس_من_السيرة', '#الحديث_الشريف', '#التاريخ_الإسلامي'],
+      fr: ['#sira', '#seerah', '#prophète', '#islam', '#histoireislamique', '#mecque', '#savants', '#ramadan2027']
+    },
+    dhikr: {
+      ar: ['#ذكر', '#أذكار', '#صدقة_جارية', '#سبحان_الله', '#لا_إله_إلا_الله', '#الذكر_المطلق'],
+      fr: ['#dhikr', '#souvenir', '#spiritualité', '#islam']
+    },
+    quran: { ar: ['#القرآن_الكريم', '#تلاوة', '#تجويد'], fr: ['#coran', '#récitation'] },
+    kids: { ar: ['#أطفال', '#تعليم_ديني', '#المسلم_الصغير'], fr: ['#enfants', '#éducation'] },
+    fiqh: { ar: ['#فتاوى', '#فقه', '#أحكام'], fr: ['#fiqh', '#fatwa'] },
+    other: { ar: ['#إسلام', '#محتوى_ديني'], fr: ['#islam', '#contenu'] }
+  };
+  function hashtagSets(nicheKey) {
+    var set = HASHTAGS[nicheKey] || HASHTAGS.other;
+    return [
+      { label: L({ fr: 'Arabe — coeur de niche', ar: 'عربية — قلب المجال' }), tags: set.ar.slice(0, 6) },
+      { label: L({ fr: 'Français / international', ar: 'فرنسية / دولية' }), tags: set.fr.slice(0, 6) },
+      { label: L({ fr: 'Mixte courte portée', ar: 'مختلط قريب المدى' }), tags: set.ar.slice(0, 3).concat(set.fr.slice(0, 3)) }
+    ];
+  }
+
+  /* ---------- ideas ---------- */
+  function ideas(acc, analysis) {
+    var niche = analysis && analysis.niche ? analysis.niche.key : 'other';
+    var slots = analysis && analysis.slots && analysis.slots.length ? analysis.slots : [{ hour: 9, avg: 0, n: 0 }];
+    var bestSlot = slots[0].hour;
+    var fmt0 = analysis && analysis.formats && analysis.formats[0] ? analysis.formats[0].key : 'clip';
+    var list = [
+      {
+        id: 'clip-first',
+        kind: L({ fr: 'Format', ar: 'الشكل' }),
+        hook: { fr: '« La phrase qui a changé la bataille » — 40 secondes, une seule idée, le texte à l\u2019écran dès la première seconde.', ar: '«الجملة التي غيّرت المعركة» — 40 ثانية، فكرة واحدة، والنص على الشاشة من الثانية الأولى.' },
+        caption: {
+          fr: 'La phrase qui a changé la bataille.\n\nExtrait de l\u2019épisode complet — le lien est dans la bio.\n\n#seerah #sira #islam',
+          ar: 'الجملة التي غيّرت المعركة.\n\nمقتطف من الحلقة الكاملة — الرابط في البايو.\n\n#السيرة_النبوية #سيرة_النبي #إسلام'
+        },
+        why: { fr: 'Le format « ' + t('fmt.' + fmt0) + ' » est le plus performant de votre chaîne. Le découpage produit plus de vues par minute tournée que l\u2019épisode complet.', ar: 'شكل « ' + t('fmt.' + fmt0) + ' » هو الأفضل على قناتك. التقطيع يعطي مشاهدات أكثر لكل دقيقة تصوير من الحلقة الكاملة.' },
+        slot: bestSlot
+      },
+      {
+        id: 'hook-question',
+        kind: L({ fr: 'Titre', ar: 'العنوان' }),
+        hook: { fr: 'Remplacer le titre descriptif par la question que le spectateur se pose déjà.', ar: 'استبدل العنوان الوصفي بالسؤال الذي يطرحه المشاهد على نفسه.' },
+        caption: {
+          fr: 'Titre à tester : « Pourquoi Khadija a-t-elle cru avant tout le monde ? »\nAncien titre : « عام الحزن — الحلقة 12 »\n\nUn titre qui pose une question se clique ; un titre qui annonce un numéro ne se clique pas.',
+          ar: 'عنوان للتجربة: «لماذا آمنت خديجة قبل الجميع؟»\nالعنوان القديم: «عام الحزن — الحلقة 12»\n\nالعنوان الذي يطرح سؤالاً يُنقر؛ والعنوان الذي يعلن رقماً لا يُنقر.'
+        },
+        why: { fr: 'Vos vues par abonné sont faibles : le problème est le clic, pas la qualité. Le numéro d\u2019épisode en fin de titre est un repoussoir pour un nouveau spectateur.', ar: 'مشاهداتك لكل مشترك ضعيفة: المشكلة في النقر لا في الجودة. رقم الحلقة في آخر العنوان ينفّر المشاهد الجديد.' },
+        slot: bestSlot
+      },
+      {
+        id: 'ig-cta',
+        kind: L({ fr: 'Instagram', ar: 'إنستغرام' }),
+        hook: { fr: 'Chaque reel se termine par une demande explicite : « Suivez pour l\u2019épisode suivant » à l\u2019écran, 2 secondes, pas seulement en légende.', ar: 'كل ريل ينتهي بطلب صريح: «تابع للحلقة القادمة» على الشاشة، ثانيتان، وليس في الكابسيون فقط.' },
+        caption: {
+          fr: 'Suivez pour l\u2019épisode suivant — un nouvel épisode chaque soir.\n\nالحلقة الكاملة على يوتيوب: youtube.com/@seerahlight',
+          ar: 'تابع للحلقة القادمة — حلقة جديدة كل مساء.\n\nالحلقة الكاملة على يوتيوب: youtube.com/@seerahlight'
+        },
+        why: { fr: 'Le compte Instagram affiche zéro abonné pour une douzaine de publications. Sans appel à suivre visible dans la vidéo, un reel vu ne devient jamais un abonné.', ar: 'حساب إنستغرام يظهر صفر متابع مقابل نحو اثني عشر منشوراً. بدون طلب متابعة ظاهر في الفيديو، الريل المشاهد لا يصبح متابعاً أبداً.' },
+        slot: bestSlot
+      },
+      {
+        id: 'dhikr-series',
+        kind: L({ fr: 'Série', ar: 'سلسلة' }),
+        hook: { fr: 'Une session de dhikr par jour, mais avec une couverture numérotée et un titre qui indique la récompense, pas seulement la formule.', ar: 'جلسة ذكر يومية، بغلاف مرقّم وعنوان يذكر الأجر، لا الصيغة فقط.' },
+        caption: {
+          fr: 'سبحان الله — 1000 مرة. صدقة جارية.\n\nاسمعها في الخلفية وأنت تعمل.\n\n#ذكر #صدقة_جارية',
+          ar: 'سبحان الله — 1000 مرة. صدقة جارية.\n\nاسمعها في الخلفية وأنت تعمل.\n\n#ذكر #صدقة_جارية'
+        },
+        why: { fr: 'Les sessions de dhikr tiennent ~74 vues en moyenne avec très peu de production. C\u2019est votre meilleur ratio effort/résultat.', ar: 'جلسات الذكر تحقق ~74 مشاهدة بمجهود إنتاج ضعيف. هذا أفضل نسبة جهد/نتيجة عندك.' },
+        slot: 6
+      },
+      {
+        id: 'ramadan-early',
+        kind: L({ fr: 'Calendrier', ar: 'التقويم' }),
+        hook: { fr: 'Relancer la série Ramadan maintenant, en 2 épisodes par semaine, avec une accroche « prépare-toi avant le mois ».', ar: 'أعد إطلاق سلسلة رمضان الآن، بحلقتين أسبوعياً، بجاذب «استعد قبل الشهر».' },
+        caption: {
+          fr: 'الاستعداد لرمضان — الحلقة 11: كيف تستقبل الشهر إذا لم تكن مستعداً؟\n\n#رمضان #استعداد',
+          ar: 'الاستعداد لرمضان — الحلقة 11: كيف تستقبل الشهر إذا لم تكن مستعداً؟\n\n#رمضان #استعداد'
+        },
+        why: { fr: 'Ramadan 1448 commence vers le 8 février 2027. Une série qui monte en janvier capte la recherche saisonnière avant tout le monde.', ar: 'رمضان 1448 يبدأ نحو 8 فبراير 2027. سلسلة تبدأ في يناير تلتقط البحث الموسمي قبل الجميع.' },
+        slot: 19
+      },
+      {
+        id: 'english-later',
+        kind: L({ fr: 'Priorité', ar: 'الأولوية' }),
+        hook: { fr: 'Produire l\u2019arabe d\u2019abord, l\u2019anglais ensuite — ou passer l\u2019anglais en sous-titres sur la même vidéo.', ar: 'أنتج العربية أولاً والإنجليزية بعدها — أو اجعل الإنجليزية ترجمة على نفس الفيديو.' },
+        caption: {
+          fr: 'One episode, two languages: Arabic audio, English subtitles.\nحلقة واحدة بلغتين: صوت عربي وترجمة إنجليزية.',
+          ar: 'حلقة واحدة بلغتين: صوت عربي وترجمة إنجليزية.'
+        },
+        why: { fr: 'L\u2019anglais tourne autour de 11 vues par vidéo. Doubler les vidéos anglaises double le temps sans doubler les vues.', ar: 'الإنجليزية تحقق نحو 11 مشاهدة للفيديو. مضاعفة فيديوهات الإنجليزية تضاعف الوقت دون مضاعفة المشاهدات.' },
+        slot: 4
+      },
+      {
+        id: 'sources-card',
+        kind: L({ fr: 'Différenciation', ar: 'التميّز' }),
+        hook: { fr: 'Afficher la page du livre à l\u2019écran (السباعي، ص 44) pendant 3 secondes : votre signature, et ce que les grandes chaînes ne font pas.', ar: 'أظهر صفحة الكتاب على الشاشة (السباعي، ص 44) لثلاث ثوانٍ: توقيعك، وما لا تفعله القنوات الكبيرة.' },
+        caption: {
+          fr: 'المصدر: «السيرة النبوية: دروس وعبر» لمصطفى السباعي — ص 44-46.\n\nكل واقعة بمرجعها.',
+          ar: 'المصدر: «السيرة النبوية: دروس وعبر» لمصطفى السباعي — ص 44-46.\n\nكل واقعة بمرجعها.'
+        },
+        why: { fr: 'Les vidéos de Sîra les plus vues sont des animations générées. Votre avantage est la source vérifiable : montrez-la, elle rassure et se partage.', ar: 'أكثر فيديوهات السيرة مشاهدة هي رسوم مولّدة. ميزتك هي المصدر القابل للتحقق: أظهره، فهو يطمئن ويُشارَك.' },
+        slot: bestSlot
+      },
+      {
+        id: 'stop-scholars',
+        kind: L({ fr: 'Décision', ar: 'قرار' }),
+        hook: { fr: 'Suspendre la série « Savants » en anglais jusqu\u2019à ce que la base arabe décolle.', ar: 'أوقف سلسلة «العلماء» بالإنجليزية حتى تنطلق القاعدة العربية.' },
+        caption: {
+          fr: 'Série suspendue — les épisodes restent en ligne.',
+          ar: 'السلسلة موقوفة مؤقتاً — الحلقات تبقى منشورة.'
+        },
+        why: { fr: 'Les deux derniers épisodes de la série sont à 0 vue. Le temps passé dessus est du temps retiré aux formats qui marchent.', ar: 'آخر حلقتين من السلسلة عند 0 مشاهدة. الوقت المصروف عليها مأخوذ من الأشكال الناجحة.' },
+        slot: 20
+      }
+    ];
+    return list;
+  }
+
+  A.engine = {
+    parseAccountUrl: parseAccountUrl,
+    findSnapshotAccount: findSnapshotAccount,
+    detectNiche: detectNiche,
+    analyze: analyze,
+    plan: plan,
+    formats: formats,
+    times: times,
+    bestSlots: bestSlots,
+    competitorRows: competitorRows,
+    hashtagSets: hashtagSets,
+    ideas: ideas,
+    fmtKey: fmtKey
+  };
+})();
+
+/* ===== js/views-a.js ===== */
+/* Follower Boost AI — vues: auth, coquille, onboarding, tableau de bord */
+(function () {
+  'use strict';
+  var A = window.App, t = A.t, esc = A.esc;
+  var V = A.views, ACT = A.actions = {};
+  A.ui = { onb: { step: 1, platform: 'instagram', url: '', target: 1000, manual: '', err: '' } };
+
+  /* ---------- auth ---------- */
+  V.auth = function () {
+    var lang = A.S.lang;
+    return '' +
+      '<div class="auth">' +
+        '<div class="auth-brand">' +
+          '<div class="logo"><span class="logo-mark">A</span>' + t('app.name') + '</div>' +
+          '<div class="auth-pitch">' +
+            '<h1>' + t('auth.pitch.title') + '</h1>' +
+            '<p>' + t('auth.pitch.body') + '</p>' +
+            '<div class="auth-points">' +
+              '<div class="auth-point"><span class="tick">✓</span><span>' + t('auth.p1') + '</span></div>' +
+              '<div class="auth-point"><span class="tick">✓</span><span>' + t('auth.p2') + '</span></div>' +
+              '<div class="auth-point"><span class="tick">✓</span><span>' + t('auth.p3') + '</span></div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="auth-foot">' + t('auth.legal') + '</div>' +
+        '</div>' +
+        '<div class="auth-panel">' +
+          '<div class="auth-card">' +
+            '<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:18px">' +
+              '<div class="logo" style="font-size:15px"><span class="logo-mark" style="width:28px;height:28px;font-size:13px">A</span>' + t('app.name') + '</div>' +
+              '<button class="btn btn-sm btn-ghost" onclick="App.actions.toggleLang()">' + (lang === 'ar' ? 'Français' : 'العربية') + '</button>' +
+            '</div>' +
+            '<div class="tabs">' +
+              '<button id="tab-in" class="on" onclick="App.actions.authTab(\'in\')">' + t('auth.signin') + '</button>' +
+              '<button id="tab-up" onclick="App.actions.authTab(\'up\')">' + t('auth.signup') + '</button>' +
+            '</div>' +
+            '<div class="field"><label for="email">' + t('auth.email') + '</label><input id="email" type="email" autocomplete="email" placeholder="vous@exemple.com"></div>' +
+            '<div class="field"><label for="password">' + t('auth.password') + '</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••"></div>' +
+            '<div id="auth-msg" class="err" hidden></div>' +
+            '<button class="btn btn-primary btn-block" id="auth-submit" onclick="App.actions.authSubmit()">' + t('auth.submit.in') + '</button>' +
+            '<div class="divider">' + t('common.or') + '</div>' +
+            '<button class="btn btn-block" onclick="App.actions.guest()">' + t('auth.guest') + '</button>' +
+            '<p class="hint" style="margin-top:16px;text-align:center">' + t('set.billing.off') + '</p>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+  };
+
+  /* ---------- shell ---------- */
+  var NAV = [
+    ['dashboard', '▦', 'nav.dashboard'], ['analysis', '◎', 'nav.analysis'], ['competitors', '⇄', 'nav.competitors'],
+    ['trends', '↗', 'nav.trends'], ['ideas', '✦', 'nav.ideas'], ['campaign', '◈', 'nav.campaign'], ['settings', '⚙', 'nav.settings']
+  ];
+  V.shell = function (body) {
+    var st = A.S.state || A.Store.load();
+    var acc = activeAccount();
+    var email = A.S.user && A.S.user.email ? A.S.user.email : (A.S.guest ? 'demo' : '');
+    var initial = (email || 'A').charAt(0).toUpperCase();
+    return '' +
+      '<div class="shell">' +
+        '<aside class="side">' +
+          '<div class="logo"><span class="logo-mark">A</span>' + t('app.name') + '</div>' +
+          NAV.map(function (n) {
+            return '<a class="nav-item' + (A.S.view === n[0] ? ' on' : '') + '" href="#/' + n[0] + '">' +
+              '<span class="ic">' + n[1] + '</span><span>' + t(n[2]) + '</span></a>';
+          }).join('') +
+          '<div class="side-foot">' +
+            '<button class="btn btn-sm btn-ghost" style="justify-content:flex-start" onclick="App.actions.toggleLang()">' + (A.S.lang === 'ar' ? 'Français' : 'العربية') + '</button>' +
+            '<div class="user-chip"><div class="avatar">' + esc(initial) + '</div><div style="min-width:0"><div style="font-size:12.5px;font-weight:650;overflow:hidden;text-overflow:ellipsis">' + esc(email) + '</div><small>' + (A.S.guest ? 'demo' : 'free beta') + '</small></div></div>' +
+          '</div>' +
+        '</aside>' +
+        '<main class="main">' + body + '</main>' +
+      '</div>';
+  };
+
+  function activeAccount() {
+    var st = A.S.state; if (!st || !st.accounts) return null;
+    for (var i = 0; i < st.accounts.length; i++) if (st.accounts[i].id === st.activeId) return st.accounts[i];
+    return st.accounts[0] || null;
+  }
+  A.activeAccount = activeAccount;
+
+  /* ---------- onboarding ---------- */
+  V.onboarding = function () {
+    var o = A.ui.onb, step = o.step;
+    var platforms = A.CFG.platforms.map(function (p) {
+      var soon = p.live === 'manual';
+      return '<div class="platform' + (o.platform === p.id ? ' on' : '') + (soon ? ' soon' : '') + '" onclick="App.actions.onbPlatform(\'' + p.id + '\')">' +
+        '<span class="pi">' + p.icon + '</span><span>' + p.name + '</span>' +
+        '<span class="badge ' + (p.live === 'snapshot' ? 'ok' : 'neutral') + '" style="font-size:9.5px">' + (p.live === 'snapshot' ? t('common.verified') : t('common.manual')) + '</span>' +
+        '</div>';
+    }).join('');
+
+    var inner = '';
+    if (step === 1) {
+      inner = '<h2 style="margin-bottom:6px">' + t('onb.platform') + '</h2>' +
+        '<p class="hint" style="margin-bottom:18px">' + t('app.tag') + '</p>' +
+        '<div class="platforms">' + platforms + '</div>' +
+        '<div style="margin-top:22px;display:flex;justify-content:flex-end"><button class="btn btn-primary" onclick="App.actions.onbNext()">' + t('onb.continue') + '</button></div>';
+    } else if (step === 2) {
+      inner = '<h2 style="margin-bottom:16px">' + t('onb.step2') + '</h2>' +
+        '<div class="field"><label>' + t('onb.url') + '</label><input id="onb-url" value="' + esc(o.url) + '" placeholder="' + (o.platform === 'youtube' ? 'https://www.youtube.com/@seerahlight' : 'https://www.instagram.com/lightseerah/') + '"></div>' +
+        '<div class="field"><label>' + t('onb.target') + '</label><input id="onb-target" type="number" min="1" step="50" value="' + esc(o.target) + '"></div>' +
+        '<div class="field"><label>' + t('onb.manual') + '</label><input id="onb-manual" type="number" min="0" value="' + esc(o.manual) + '"><div class="hint">' + t('onb.manual.hint') + '</div></div>' +
+        (o.err ? '<div class="err">' + esc(o.err) + '</div>' : '') +
+        '<div style="margin-top:18px;display:flex;justify-content:space-between"><button class="btn" onclick="App.actions.onbBack()">' + t('onb.back') + '</button><button class="btn btn-primary" onclick="App.actions.onbNext()">' + t('onb.continue') + '</button></div>';
+    } else {
+      var parsed = A.engine.parseAccountUrl(o.platform, o.url);
+      var snapAcc = parsed ? A.engine.findSnapshotAccount(parsed.platform, parsed.handle) : null;
+      inner = '<h2 style="margin-bottom:16px">' + t('onb.summary') + '</h2>' +
+        '<div class="card" style="margin-bottom:16px">' +
+          '<table><tbody>' +
+            '<tr><td>' + t('onb.platform') + '</td><td class="num"><b>' + esc(o.platform) + '</b></td></tr>' +
+            '<tr><td>' + t('onb.url') + '</td><td class="num">' + esc(o.url) + '</td></tr>' +
+            '<tr><td>' + t('onb.target') + '</td><td class="num"><b>' + A.nf(o.target) + '</b></td></tr>' +
+            '<tr><td>' + t('analysis.source') + '</td><td class="num">' + (snapAcc ? '<span class="badge ok">' + t('common.verified') + '</span> ' + esc(A.dateStr(snapAcc.verifiedAt || (A.S.snap && A.S.snap.generatedAt))) : '<span class="badge warn">' + t('common.manual') + '</span>') + '</td></tr>' +
+          '</tbody></table>' +
+        '</div>' +
+        (snapAcc ? '<div class="note ok" style="margin-bottom:16px">' + t('dash.verified') + ' ' + esc(A.dateStr(snapAcc.verifiedAt || A.S.snap.generatedAt)) + ' — ' + esc(A.S.snap.sources ? '' : '') + esc((A.S.snap.youtube && o.platform === 'youtube') ? A.S.snap.youtube.source : (A.S.snap.instagram && A.S.snap.instagram.method || '')) + '</div>' : '<div class="note warn" style="margin-bottom:16px">' + t('onb.manual.hint') + '</div>') +
+        '<div style="display:flex;justify-content:space-between"><button class="btn" onclick="App.actions.onbBack()">' + t('onb.back') + '</button><button class="btn btn-primary" onclick="App.actions.onbStart()">' + t('onb.start') + '</button></div>';
+    }
+    return '<div class="wizard">' +
+      '<div class="topbar"><div><h1>' + t('onb.title') + '</h1><div class="sub">' + t('onb.step' + step) + '</div></div>' +
+      '<span class="pill"><span class="dot off"></span>' + t('app.tag') + '</span></div>' +
+      '<div class="steps"><div class="step on"></div><div class="step' + (step >= 2 ? ' on' : '') + '"></div><div class="step' + (step >= 3 ? ' on' : '') + '"></div></div>' +
+      '<div class="card">' + inner + '</div></div>';
+  };
+
+  /* ---------- dashboard ---------- */
+  V.dashboard = function () {
+    var acc = activeAccount();
+    if (!acc) return V.onboarding();
+    var st = A.S.state;
+    var snapAcc = A.engine.findSnapshotAccount(acc.platform, acc.handle);
+    var an = A.engine.analyze(acc, A.S.snap);
+    var k = an.kpis || {};
+    var followers = acc.manualFollowers != null ? acc.manualFollowers : (k.followers || 0);
+    var pl = A.engine.plan(acc, followers, acc.target);
+    var hist = acc.history || [];
+    var today = A.todayKey();
+    var tPoint = hist.filter(function (p) { return p.d === today; })[0];
+    var weekAgo = hist.filter(function (p) { return p.d >= isoMinus(7); })[0];
+    var monthAgo = hist.filter(function (p) { return p.d >= isoMinus(30); })[0];
+    var newToday = tPoint ? (tPoint.followers - (hist.length > 1 ? prevPoint(hist, tPoint).followers : tPoint.followers)) : 0;
+    var weekGain = weekAgo ? followers - weekAgo.followers : 0;
+    var monthGain = monthAgo ? followers - monthAgo.followers : 0;
+
+    var top = (A.S.snap && A.S.snap.youtube && acc.platform === 'youtube') ? (A.S.snap.youtube.recent || []).slice().sort(function (a, b) { return b.views - a.views; }) : [];
+    var best = top.slice(0, 3), worst = top.slice(-3).reverse();
+
+    var body = '' +
+      '<div class="topbar">' +
+        '<div><h1>' + t('dash.title') + '</h1><div class="sub">' + esc(acc.platform) + ' · @' + esc(acc.handle) + ' · ' +
+          (snapAcc ? '<span class="badge ok">' + t('common.verified') + ' ' + esc(A.dateStr(k.verifiedAt)) + '</span>' : '<span class="badge warn">' + t('common.manual') + '</span>') +
+        '</div></div>' +
+        '<div class="actions">' +
+          '<button class="btn btn-sm" onclick="App.actions.refresh()">⟳ ' + t('dash.refresh') + '</button>' +
+          '<button class="btn btn-sm btn-primary" onclick="App.actions.newAccount()">+ ' + t('onb.title') + '</button>' +
+        '</div>' +
+      '</div>' +
+      (A.S.guest ? '<div class="note warn" style="margin-bottom:16px">' + t('dash.guest') + '</div>' : '') +
+      (A.S.snapErr ? '<div class="note bad" style="margin-bottom:16px">' + t('err.snapshot') + ' (' + esc(A.S.snapErr) + ')</div>' : '') +
+      '<div class="grid g4">' +
+        kpi(t('dash.followers'), A.nf(followers), '') +
+        kpi(t('dash.today'), (newToday >= 0 ? '+' : '') + A.nf(newToday), newToday > 0 ? 'up' : (newToday < 0 ? 'down' : '')) +
+        kpi(t('dash.week'), (weekGain >= 0 ? '+' : '') + A.nf(weekGain), weekGain > 0 ? 'up' : '') +
+        kpi(t('dash.month'), (monthGain >= 0 ? '+' : '') + A.nf(monthGain), monthGain > 0 ? 'up' : '') +
+      '</div>' +
+      '<div class="grid g4" style="margin-top:16px">' +
+        kpi(t('dash.posts'), k.posts != null ? A.nf(k.posts) : '—', '') +
+        kpi(t('dash.engagement'), k.engagement != null ? A.pct(k.engagement, 2) : '—', '') +
+        kpi(t('dash.views'), k.avgViews != null ? A.nf(Math.round(k.avgViews)) : '—', '') +
+        kpi(t('analysis.cadence'), k.cadence != null ? Math.round(k.cadence) + ' ' + t('analysis.perweek') : '—', '') +
+      '</div>' +
+
+      '<div class="grid g2" style="margin-top:16px">' +
+        '<div class="card">' +
+          '<div class="card-h"><div><h3>' + t('dash.campaign') + '</h3><p>' + t('dash.goal') + ' : ' + A.nf(pl.target) + '</p></div>' +
+          '<span class="badge info">' + (A.CFG.billingEnabled ? '' : 'free') + '</span></div>' +
+          progressBar(pl) +
+          '<table style="margin-top:14px"><tbody>' +
+            '<tr><td>' + t('dash.remaining') + '</td><td class="num"><b>' + A.nf(pl.gap) + '</b></td></tr>' +
+            '<tr><td>' + t('dash.pace') + '</td><td class="num">' + pl.pace.toFixed(2) + ' / ' + t('common.day') + '</td></tr>' +
+            '<tr><td>' + t('dash.dailyNeed') + '</td><td class="num">' + pl.dailyNeed.toFixed(1) + ' / ' + t('common.day') + '</td></tr>' +
+            '<tr><td>' + t('dash.eta') + '</td><td class="num">' + (pl.eta ? A.dateStr(pl.eta) : '—') + '</td></tr>' +
+          '</tbody></table>' +
+          '<p class="hint">' + t('common.estimate') + '</p>' +
+        '</div>' +
+        '<div class="card">' +
+          '<div class="card-h"><div><h3>' + (hist.length > 1 ? t('dash.growth') : (A.S.lang === 'ar' ? 'المشاهدات لكل فيديو' : 'Vues par vidéo')) + '</h3><p>' + t('dash.verified') + ' ' + esc(A.dateStr(k.verifiedAt)) + '</p></div></div>' +
+          (hist.length > 1 ? lineChart(hist) : (top.length ? viewsBarChart(top) : '<div class="empty">' + t('dash.nodata') + '</div>')) +
+        '</div>' +
+      '</div>' +
+
+      '<div class="section-title"><h2>' + t('dash.alerts') + '</h2></div>' +
+      '<div class="card"><ul class="list">' +
+        (an.findings.length ? an.findings.map(function (f) {
+          var lvl = f.level === 'good' ? 'good' : (f.level === 'bad' ? 'bad' : 'mid');
+          var ico = f.level === 'good' ? '✓' : (f.level === 'bad' ? '!' : '•');
+          return '<li><span class="b ' + lvl + '">' + ico + '</span><span>' + esc(A.S.lang === 'ar' ? f.ar : f.fr) + '</span></li>';
+        }).join('') : '<li>' + t('dash.nodata') + '</li>') +
+      '</ul></div>' +
+
+      (top.length ?
+        '<div class="grid g2" style="margin-top:16px">' +
+          contentCard(t('dash.top'), best, 'ok') +
+          contentCard(t('dash.bottom'), worst, 'bad') +
+        '</div>' : '') +
+
+      '<div class="section-title"><h2>' + t('analysis.source') + '</h2></div>' +
+      '<div class="card"><p class="hint" style="margin:0">' +
+        (acc.platform === 'youtube' && A.S.snap && A.S.snap.youtube ? esc(A.S.snap.youtube.source) + ' · ' + esc(A.S.snap.youtube.method) : '') +
+        (acc.platform === 'instagram' && A.S.snap && A.S.snap.instagram ? esc(A.S.snap.instagram.method) + ' · ' + esc(A.S.snap.instagram.note) : '') +
+        (snapAcc ? '' : ' — ' + t('onb.manual.hint')) +
+      '</p></div>';
+    return body;
+  };
+
+  function kpi(label, value, delta) {
+    var sm = /[A-Za-z\u0600-\u06FF]/.test(String(value).replace(/[KMB]/g, '')) ? ' sm' : '';
+    return '<div class="card"><div class="kpi-label">' + esc(label) + '</div><div class="kpi-value' + sm + '">' + value + '</div>' +
+      (delta ? '<div class="kpi-delta ' + delta + '">' + (delta === 'up' ? '▲' : '▼') + '</div>' : '<div class="kpi-delta">&nbsp;</div>') + '</div>';
+  }
+  function progressBar(pl) {
+    var pctv = pl.target ? Math.min(100, (pl.current / pl.target) * 100) : 0;
+    return '<div class="bar" style="height:12px"><span style="width:' + pctv.toFixed(1) + '%"></span></div>' +
+      '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:6px"><span>' + A.nf(pl.current) + '</span><span>' + A.nf(pl.target) + '</span></div>';
+  }
+  function contentCard(title, rows, tone) {
+    return '<div class="card"><div class="card-h"><h3>' + title + '</h3></div><div class="tbl-wrap"><table><tbody>' +
+      rows.map(function (v) {
+        return '<tr><td class="trunc" dir="auto" title="' + esc(v.title) + '">' + esc(v.title) + '</td><td class="num"><span class="badge ' + tone + '">' + A.nf(v.views) + '</span></td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+  }
+  function prevPoint(hist, p) {
+    var idx = hist.indexOf(p);
+    return idx > 0 ? hist[idx - 1] : p;
+  }
+  function isoMinus(days) {
+    return new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+  }
+
+  /* ---------- charts ---------- */
+  function lineChart(hist) {
+    var w = 560, h = 190, pad = 28;
+    var pts = hist.slice(-30);
+    var vals = pts.map(function (p) { return p.followers; });
+    var min = Math.min.apply(null, vals), max = Math.max.apply(null, vals);
+    if (min === max) { min = Math.max(0, min - 5); max = max + 5; }
+    var n = pts.length;
+    var X = function (i) { return pad + (i * (w - pad * 2)) / Math.max(1, n - 1); };
+    var Y = function (v) { return h - pad - ((v - min) / (max - min)) * (h - pad * 2); };
+    var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(p.followers).toFixed(1); }).join(' ');
+    var area = d + ' L' + X(n - 1).toFixed(1) + ' ' + (h - pad) + ' L' + X(0).toFixed(1) + ' ' + (h - pad) + ' Z';
+    var grid = [0, 0.5, 1].map(function (f) {
+      var y = pad + f * (h - pad * 2);
+      return '<line x1="' + pad + '" y1="' + y + '" x2="' + (w - pad) + '" y2="' + y + '" stroke="#1B2434" stroke-width="1"/>' +
+        '<text x="4" y="' + (y + 3) + '">' + A.compact(Math.round(max - f * (max - min))) + '</text>';
+    }).join('');
+    var dots = pts.map(function (p, i) {
+      return '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(p.followers).toFixed(1) + '" r="2.6" fill="#7C5CFF"/>';
+    }).join('');
+    return '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '" role="img">' +
+      '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C5CFF" stop-opacity=".35"/><stop offset="100%" stop-color="#7C5CFF" stop-opacity="0"/></linearGradient></defs>' +
+      grid + '<path d="' + area + '" fill="url(#g1)"/><path d="' + d + '" fill="none" stroke="#8A6DFF" stroke-width="2" stroke-linejoin="round"/>' + dots +
+      '<text x="' + pad + '" y="' + (h - 6) + '">' + A.dateStr(pts[0].d) + '</text>' +
+      '<text x="' + (w - pad) + '" y="' + (h - 6) + '" text-anchor="end">' + A.dateStr(pts[n - 1].d) + '</text>' +
+      '</svg>';
+  }
+  function viewsBarChart(vids) {
+    var rows = vids.slice().sort(function (a, b) { return b.views - a.views; });
+    var max = Math.max.apply(null, rows.map(function (v) { return v.views; })) || 1;
+    return '<div class="bars" style="margin-top:6px">' + rows.map(function (v) {
+      var w = Math.max(2, (v.views / max) * 100);
+      return '<div class="bar-row" style="grid-template-columns:1fr 84px 46px"><span class="trunc" title="' + esc(v.title) + '" style="max-width:100%">' + esc(v.title) + '</span><div class="bar"><span style="width:' + w.toFixed(1) + '%"></span></div><span class="bar-val">' + A.nf(v.views) + '</span></div>';
+    }).join('') + '</div><p class="hint">' + (A.S.lang === 'ar' ? 'مشاهدات آخر 15 فيديو — بيانات حقيقية' : 'Vues des 15 dernières vidéos — données réelles') + '</p>';
+  }
+  A.lineChart = lineChart;
+})();
+
+/* ===== js/views-b.js ===== */
+/* Follower Boost AI — vues: analyse, concurrence, tendances, idées, campagne, réglages */
+(function () {
+  'use strict';
+  var A = window.App, t = A.t, esc = A.esc;
+  var V = A.views, ACT = A.actions;
+
+  function head(title, sub, right) {
+    return '<div class="topbar"><div><h1>' + esc(title) + '</h1><div class="sub">' + (sub || '') + '</div></div>' + (right || '') + '</div>';
+  }
+  function needAccount() {
+    return '<div class="card"><div class="empty">' + t('onb.title') + ' — <button class="btn btn-sm btn-primary" onclick="App.actions.newAccount()">' + t('onb.start') + '</button></div></div>';
+  }
+
+  /* ---------- analyse ---------- */
+  V.analysis = function () {
+    var acc = A.activeAccount(); if (!acc) return needAccount();
+    var an = A.engine.analyze(acc, A.S.snap);
+    var k = an.kpis || {};
+    var scores = [
+      ['consistency', t('analysis.cadence')],
+      ['engagement', t('dash.engagement')],
+      ['reach', t('dash.views')],
+      ['conversion', t('dash.followers')]
+    ];
+    return head(t('analysis.title'), esc(acc.platform) + ' · @' + esc(acc.handle),
+      '<span class="pill"><span class="dot"></span>' + t('dash.verified') + ' ' + esc(A.dateStr(k.verifiedAt)) + '</span>') +
+      '<div class="grid g2">' +
+        '<div class="card">' +
+          '<div class="card-h"><div><h3>' + t('analysis.niche') + '</h3><p>' + (A.S.lang === 'ar' ? an.niche.ar : an.niche.fr) + '</p></div>' +
+          '<span class="badge info">' + t('analysis.confidence') + ' ' + an.niche.confidence + '%</span></div>' +
+          '<div class="bars">' + scores.map(function (s) {
+            var v = an.scores[s[0]];
+            return '<div class="bar-row"><span>' + s[1] + '</span><div class="bar"><span style="width:' + (v == null ? 0 : v) + '%"></span></div><span class="bar-val">' + (v == null ? '—' : v) + '</span></div>';
+          }).join('') + '</div>' +
+          '<p class="hint">' + t('analysis.scores') + ' — ' + t('common.estimate') + '</p>' +
+        '</div>' +
+        '<div class="card"><div class="card-h"><h3>' + t('analysis.diagnosis') + '</h3></div><ul class="list">' +
+          (an.findings.length ? an.findings.map(function (f) {
+            var lvl = f.level === 'good' ? 'good' : (f.level === 'bad' ? 'bad' : 'mid');
+            return '<li><span class="b ' + lvl + '">' + (f.level === 'good' ? '✓' : (f.level === 'bad' ? '!' : '•')) + '</span><span>' + esc(A.S.lang === 'ar' ? f.ar : f.fr) + '</span></li>';
+          }).join('') : '<li>' + t('dash.nodata') + '</li>') +
+        '</ul></div>' +
+      '</div>' +
+      (an.formats.length ?
+        '<div class="section-title"><h2>' + t('analysis.formats') + '</h2></div><div class="card">' +
+          '<div class="tbl-wrap"><table><thead><tr><th>' + t('analysis.formats') + '</th><th class="num">' + t('dash.posts') + '</th><th class="num">' + t('analysis.avgviews') + '</th><th class="num">Max</th><th class="num">Likes</th></tr></thead><tbody>' +
+          an.formats.map(function (f) {
+            return '<tr><td>' + t('fmt.' + f.key) + '</td><td class="num">' + f.n + '</td><td class="num"><b>' + Math.round(f.avg) + '</b></td><td class="num">' + A.nf(f.max) + '</td><td class="num">' + A.nf(f.likes) + '</td></tr>';
+          }).join('') + '</tbody></table></div></div>' : '') +
+      (an.slots.length ?
+        '<div class="section-title"><h2>' + t('analysis.times') + '</h2></div><div class="card">' +
+          '<div class="tbl-wrap"><table><thead><tr><th>' + t('analysis.hour') + '</th><th class="num">' + t('dash.posts') + '</th><th class="num">' + t('analysis.avgviews') + '</th><th>' + t('ideas.slot') + '</th></tr></thead><tbody>' +
+          an.slots.map(function (s, i) {
+            return '<tr><td>' + String(s.hour).padStart(2, '0') + ':00</td><td class="num">' + s.n + '</td><td class="num"><b>' + Math.round(s.avg) + '</b></td><td>' + (i === 0 ? '<span class="badge ok">' + t('ideas.slot') + '</span>' : '') + '</td></tr>';
+          }).join('') + '</tbody></table></div>' +
+          '<p class="hint">' + (A.S.snap && A.S.snap.timezoneNote ? esc(A.S.snap.timezoneNote) : '') + ' — ' + t('common.estimate') + '</p></div>' : '') +
+      '<div class="section-title"><h2>' + t('analysis.source') + '</h2></div>' +
+      '<div class="card"><p class="hint" style="margin:0">' + esc(k.source || '—') + '<br>' + t('analysis.method') + ' : ' + esc(k.method || '—') + '</p></div>';
+  };
+
+  /* ---------- concurrence ---------- */
+  V.competitors = function () {
+    var acc = A.activeAccount(); if (!acc) return needAccount();
+    var rows = A.engine.competitorRows();
+    var an = A.engine.analyze(acc, A.S.snap);
+    var me = an.kpis.followers || acc.manualFollowers || 0;
+    return head(t('comp.title'), (A.S.lang === 'ar' ? 'قنوات حقيقية في نفس المجال — أرقام عامة' : 'Chaînes réelles du même secteur — chiffres publics'),
+      '<span class="pill"><span class="dot"></span>' + t('comp.you') + ' : ' + A.compact(me) + '</span>') +
+      '<div class="card"><div class="tbl-wrap"><table><thead><tr><th>' + t('comp.title') + '</th><th class="num">' + t('comp.subs') + '</th><th class="num">' + t('comp.videos') + '</th><th>' + t('comp.note') + '</th><th class="num">' + t('comp.gap') + '</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td><a href="' + esc(r.url) + '" target="_blank" rel="noopener">' + esc(r.name) + '</a><div class="hint">@' + esc(r.handle) + '</div></td>' +
+          '<td class="num"><b>' + esc(r.subs) + '</b></td><td class="num">' + esc(r.videos) + '</td><td>' + esc(r.note) + '</td>' +
+          '<td class="num">' + (isFinite(parseFloat(r.subs)) ? '×' + (parseFloat(r.subs) / Math.max(1, me)).toFixed(0) : '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>' +
+      '<div class="note" style="margin-top:16px">' +
+        (A.S.lang === 'ar'
+          ? 'المقارنة بعدد المتابعين فقط لا تقول كل شيء: قناة بـ4 مليون متابع تنشر 1.1 ألف فيديو. المقياس الأهم هو المشاهدات لكل فيديو، وهو في التحليل.'
+          : 'La comparaison aux abonnés ne dit pas tout : une chaîne à 4 millions a publié 1 100 vidéos. Le vrai repère est la vue par vidéo, disponible dans l\u2019onglet Analyse.') +
+      '</div>';
+  };
+
+  /* ---------- tendances ---------- */
+  V.trends = function () {
+    var acc = A.activeAccount(); if (!acc) return needAccount();
+    var s = A.S.snap || {};
+    var an = A.engine.analyze(acc, s);
+    var sets = A.engine.hashtagSets(an.niche.key);
+    var trends = s.trends || [];
+    return head(t('trends.title'), (A.S.lang === 'ar' ? 'ما ينجح فعلاً في مجالك، الآن' : 'Ce qui marche vraiment dans votre niche, maintenant')) +
+      '<div class="card" style="margin-bottom:16px"><div class="card-h"><div><h3>' + t('trends.hashtags') + '</h3><p>' + t('trends.note') + '</p></div></div>' +
+      sets.map(function (set) {
+        return '<div style="margin-bottom:12px"><div class="kpi-label" style="margin-bottom:6px">' + esc(set.label) + '</div><div class="chips">' +
+          set.tags.map(function (tag) { return '<span class="chip">' + esc(tag) + '</span>'; }).join('') +
+          '</div><button class="btn btn-sm btn-ghost" style="margin-top:8px" onclick="App.actions.copy(\'' + esc(set.tags.join(' ')).replace(/'/g, "\\'") + '\')">' + t('ideas.copy') + '</button></div>';
+      }).join('') + '</div>' +
+      trends.map(function (tr) {
+        return '<div class="card" style="margin-bottom:16px"><div class="card-h"><div><h3>' + esc(tr.query) + '</h3><p>' + t('trends.top') + '</p></div></div>' +
+          '<div class="tbl-wrap"><table><tbody>' +
+          (tr.items || []).slice(0, 8).map(function (v) {
+            return '<tr><td class="trunc" dir="auto" title="' + esc(v.title) + '">' + esc(v.title) + '</td><td>' + esc(v.channel || '') + '</td><td class="num"><b>' + esc(v.views || '') + '</b></td><td class="num hint">' + esc(v.published || '') + '</td></tr>';
+          }).join('') + '</tbody></table></div></div>';
+      }).join('');
+  };
+
+  /* ---------- idées ---------- */
+  V.ideas = function () {
+    var acc = A.activeAccount(); if (!acc) return needAccount();
+    var an = A.engine.analyze(acc, A.S.snap);
+    var list = A.engine.ideas(acc, an);
+    return head(t('ideas.title'), (A.S.lang === 'ar' ? 'مبنية على أرقامك الحقيقية، لا على قوالب عامة' : 'Basées sur vos chiffres réels, pas sur des modèles génériques'),
+      '<button class="btn btn-sm btn-primary" onclick="App.actions.regenIdeas()">✦ ' + t('ideas.gen') + '</button>') +
+      list.map(function (idea) {
+        var hook = A.S.lang === 'ar' ? idea.hook.ar : idea.hook.fr;
+        var cap = A.S.lang === 'ar' ? idea.caption.ar : idea.caption.fr;
+        var why = A.S.lang === 'ar' ? idea.why.ar : idea.why.fr;
+        return '<div class="idea">' +
+          '<div class="meta"><span class="badge info">' + esc(idea.kind) + '</span><span class="badge neutral">' + t('ideas.slot') + ' ' + String(idea.slot).padStart(2, '0') + ':00 UTC</span></div>' +
+          '<h4>' + esc(hook) + '</h4>' +
+          '<div class="caption"><div class="cap-h"><span>' + t('ideas.caption') + '</span><button class="btn btn-sm btn-ghost" onclick="App.actions.copy(' + JSON.stringify(cap).replace(/"/g, '&quot;') + ')">' + t('ideas.copy') + '</button></div>' + esc(cap) + '</div>' +
+          '<p class="hint" style="margin-top:10px"><b>' + t('ideas.why') + ' :</b> ' + esc(why) + '</p>' +
+          '</div>';
+      }).join('');
+  };
+
+  /* ---------- campagne ---------- */
+  V.campaign = function () {
+    var acc = A.activeAccount(); if (!acc) return needAccount();
+    var st = A.S.state.settings || {};
+    return head(t('camp.title'), esc(acc.platform) + ' · @' + esc(acc.handle)) +
+      '<div class="card" style="max-width:720px">' +
+        '<div class="row">' +
+          '<div class="field"><label>' + t('camp.target') + '</label><input id="c-target" type="number" min="1" value="' + (acc.target || 1000) + '"></div>' +
+          '<div class="field"><label>' + t('camp.duration') + '</label><input id="c-duration" type="number" min="1" max="365" value="' + (acc.duration || 30) + '"></div>' +
+        '</div>' +
+        '<div class="row">' +
+          '<div class="field"><label>' + t('camp.audience') + '</label><input id="c-audience" value="' + esc(st.audience || '') + '" placeholder="' + (A.S.lang === 'ar' ? 'مثال: شباب مهتم بالسيرة' : 'ex. jeunes intéressés par la Sîra') + '"></div>' +
+          '<div class="field"><label>' + t('camp.geo') + '</label><input id="c-geo" value="' + esc(st.geo || 'Maroc') + '"></div>' +
+        '</div>' +
+        '<div class="row">' +
+          '<div class="field"><label>' + t('camp.lang') + '</label><select id="c-lang"><option value="ar"' + (st.contentLang === 'ar' ? ' selected' : '') + '>العربية</option><option value="fr"' + (st.contentLang === 'fr' ? ' selected' : '') + '>Français</option><option value="en"' + (st.contentLang === 'en' ? ' selected' : '') + '>English</option></select></div>' +
+          '<div class="field"><label>' + t('camp.cat') + '</label><input id="c-cat" value="' + esc(st.category || '') + '" placeholder="' + (A.S.lang === 'ar' ? 'السيرة النبوية' : 'Sîra') + '"></div>' +
+        '</div>' +
+        '<div class="field"><label>' + t('camp.budget') + '</label><input disabled value="' + t('camp.budget.off') + '"></div>' +
+        '<button class="btn btn-primary" onclick="App.actions.saveCampaign()">' + t('camp.save') + '</button>' +
+      '</div>';
+  };
+
+  /* ---------- réglages ---------- */
+  V.settings = function () {
+    var st = A.S.state || A.Store.load();
+    var email = A.S.user && A.S.user.email ? A.S.user.email : (A.S.guest ? 'demo' : '—');
+    var s = A.S.snap || {};
+    return head(t('set.title'), esc(email)) +
+      '<div class="grid g2">' +
+        '<div class="card"><div class="card-h"><h3>' + t('set.lang') + '</h3></div>' +
+          '<div class="row"><button class="btn ' + (A.S.lang === 'fr' ? 'btn-primary' : '') + '" onclick="App.actions.setLang(\'fr\')">Français</button>' +
+          '<button class="btn ' + (A.S.lang === 'ar' ? 'btn-primary' : '') + '" onclick="App.actions.setLang(\'ar\')">العربية</button></div></div>' +
+        '<div class="card"><div class="card-h"><h3>' + t('set.billing') + '</h3></div>' +
+          '<p class="hint">' + t('set.billing.off') + '</p>' +
+          '<p class="hint">' + (A.S.lang === 'ar' ? 'الخطة: ' : 'Offre : ') + '<b>' + esc(A.CFG.plans[0].label) + '</b> · ' + A.CFG.plans[0].limits.accounts + ' ' + (A.S.lang === 'ar' ? 'حسابات' : 'comptes') + '</p></div>' +
+      '</div>' +
+      '<div class="section-title"><h2>' + t('set.data') + '</h2></div>' +
+      '<div class="card"><table><tbody>' +
+        '<tr><td>' + t('dash.verified') + '</td><td class="num">' + esc(A.dateStr(A.S.snapAt)) + ' ' + esc(A.timeStr(A.S.snapAt)) + '</td></tr>' +
+        ((s.sources || []).map(function (u) { return '<tr><td colspan="2"><a href="' + esc(u) + '" target="_blank" rel="noopener" class="hint">' + esc(u) + '</a></td></tr>'; }).join('')) +
+        '<tr><td>' + t('analysis.method') + '</td><td class="num hint">' + (A.S.lang === 'ar' ? 'صفحات عامة، بدون تسجيل دخول، بدون أي إجراء على الحساب' : 'Pages publiques, sans connexion, aucune action sur le compte') + '</td></tr>' +
+      '</tbody></table>' +
+      '<button class="btn btn-sm" style="margin-top:12px" onclick="App.actions.refresh()">⟳ ' + t('dash.refresh') + '</button></div>' +
+      '<div class="section-title"><h2>' + t('set.account') + '</h2></div>' +
+      '<div class="card"><div class="row" style="align-items:center">' +
+        '<div style="flex:2 1 240px"><div class="kpi-label">' + t('auth.email') + '</div><div>' + esc(email) + '</div></div>' +
+        '<button class="btn" onclick="App.actions.signOut()">' + t('set.signout') + '</button>' +
+        '<button class="btn btn-danger" onclick="App.actions.deleteData()">' + t('set.danger') + '</button>' +
+      '</div></div>';
+  };
+
+  /* ================= actions ================= */
+  ACT.toggleLang = function () { A.S.lang = A.S.lang === 'ar' ? 'fr' : 'ar'; A.render(); };
+  ACT.setLang = function (l) { A.S.lang = l; A.render(); };
+
+  var authMode = 'in';
+  ACT.authTab = function (m) {
+    authMode = m;
+    var a = document.getElementById('tab-in'), b = document.getElementById('tab-up'), s = document.getElementById('auth-submit');
+    if (a) a.className = m === 'in' ? 'on' : '';
+    if (b) b.className = m === 'up' ? 'on' : '';
+    if (s) s.textContent = m === 'in' ? t('auth.submit.in') : t('auth.submit.up');
+  };
+
+  function authMsg(msg, bad) {
+    var n = document.getElementById('auth-msg');
+    if (!n) { A.toast(msg, bad); return; }
+    n.hidden = false; n.className = bad ? 'err' : 'ok'; n.textContent = msg;
+  }
+
+  ACT.authSubmit = function () {
+    var email = (document.getElementById('email') || {}).value || '';
+    var pw = (document.getElementById('password') || {}).value || '';
+    email = email.trim();
+    if (!email || !pw) return authMsg(t('auth.err.required'), true);
+    if (pw.length < 6) return authMsg(t('auth.err.pw'), true);
+    var btn = document.getElementById('auth-submit');
+    if (btn) { btn.disabled = true; btn.textContent = t('common.loading'); }
+    var p = authMode === 'in' ? A.Auth.login(email, pw) : A.Auth.signup(email, pw);
+    p.then(function (r) {
+      if (authMode === 'up' && r && r.confirmed === false) {
+        authMsg(t('auth.check'), false);
+        if (btn) { btn.disabled = false; btn.textContent = t('auth.submit.up'); }
+        return;
+      }
+      return bootUser();
+    }).catch(function (e) {
+      authMsg(e && e.status === 400 ? t('err.auth') : (e.message || t('err.net')), true);
+      if (btn) { btn.disabled = false; btn.textContent = authMode === 'in' ? t('auth.submit.in') : t('auth.submit.up'); }
+    });
+  };
+
+  ACT.guest = function () {
+    A.S.guest = true; A.S.user = null;
+    if (!A.S.state) A.Store.load();
+    if (!A.S.state.accounts.length) {
+      A.S.state.accounts.push(demoAccount());
+      A.S.state.activeId = A.S.state.accounts[0].id;
+    }
+    A.go('dashboard');
+  };
+
+  function demoAccount() {
+    return {
+      id: 'acc-demo', platform: 'youtube', handle: 'seerahlight', url: 'https://www.youtube.com/@seerahlight',
+      target: 1000, duration: 30, createdAt: new Date().toISOString(), manualFollowers: null, history: [], demo: true
+    };
+  }
+
+  ACT.onbPlatform = function (p) { A.ui.onb.platform = p; A.render(); };
+  ACT.onbNext = function () {
+    var o = A.ui.onb;
+    if (o.step === 1) { o.step = 2; return A.render(); }
+    if (o.step === 2) {
+      var url = (document.getElementById('onb-url') || {}).value || '';
+      var target = parseInt((document.getElementById('onb-target') || {}).value || '0', 10);
+      var manual = (document.getElementById('onb-manual') || {}).value || '';
+      o.url = url.trim(); o.target = target; o.manual = manual;
+      var parsed = A.engine.parseAccountUrl(o.platform, o.url);
+      if (!parsed) { o.err = t('onb.err.url'); return A.render(); }
+      if (!target || target <= 0) { o.err = t('onb.err.target'); return A.render(); }
+      o.err = ''; o.step = 3; return A.render();
+    }
+  };
+  ACT.onbBack = function () { A.ui.onb.step = Math.max(1, A.ui.onb.step - 1); A.render(); };
+  ACT.newAccount = function () {
+    A.ui.onb = { step: 1, platform: 'instagram', url: '', target: 1000, manual: '', err: '' };
+    A.go('onboarding');
+  };
+  ACT.onbStart = function () {
+    var o = A.ui.onb;
+    var parsed = A.engine.parseAccountUrl(o.platform, o.url);
+    if (!parsed) { o.step = 2; o.err = t('onb.err.url'); return A.render(); }
+    var st = A.S.state || A.Store.load();
+    var manual = o.manual === '' ? null : Number(o.manual);
+    var acc = {
+      id: 'acc-' + Date.now().toString(36), platform: parsed.platform, handle: parsed.handle, url: parsed.url,
+      target: o.target, duration: 30, createdAt: new Date().toISOString(), manualFollowers: manual, history: []
+    };
+    var snapAcc = A.engine.findSnapshotAccount(parsed.platform, parsed.handle);
+    var base = manual != null ? manual : (snapAcc ? (snapAcc.subscribers != null ? snapAcc.subscribers : snapAcc.followers) : 0);
+    acc.history.push({ d: A.todayKey(), followers: Number(base) || 0 });
+    st.accounts.push(acc); st.activeId = acc.id;
+    A.Store.save();
+    A.go('dashboard');
+    A.toast(A.S.lang === 'ar' ? 'تم إنشاء الحملة' : 'Campagne créée');
+  };
+
+  ACT.refresh = function () {
+    A.loadSnapshot(true).then(function (s) {
+      if (!s) { A.toast(t('err.snapshot'), true); return A.render(); }
+      tick(true);
+      A.toast(A.S.lang === 'ar' ? 'تم التحديث' : 'Données actualisées');
+      A.render();
+    });
+  };
+
+  function tick(force) {
+    var acc = A.activeAccount(); if (!acc || !A.S.snap) return;
+    var an = A.engine.analyze(acc, A.S.snap);
+    var k = an.kpis || {};
+    var val = acc.manualFollowers != null ? acc.manualFollowers : (k.followers != null ? k.followers : null);
+    if (val == null) return;
+    acc.history = acc.history || [];
+    var today = A.todayKey();
+    var existing = acc.history.filter(function (p) { return p.d === today; })[0];
+    if (existing) { if (force || existing.followers !== val) existing.followers = val; }
+    else acc.history.push({ d: today, followers: val });
+    acc.history = acc.history.slice(-180);
+    A.Store.save();
+  }
+  ACT.tick = tick;
+
+  ACT.saveCampaign = function () {
+    var acc = A.activeAccount(); if (!acc) return;
+    acc.target = parseInt((document.getElementById('c-target') || {}).value || '0', 10) || acc.target;
+    acc.duration = parseInt((document.getElementById('c-duration') || {}).value || '30', 10) || 30;
+    var st = A.S.state;
+    st.settings = st.settings || {};
+    st.settings.audience = (document.getElementById('c-audience') || {}).value || '';
+    st.settings.geo = (document.getElementById('c-geo') || {}).value || '';
+    st.settings.contentLang = (document.getElementById('c-lang') || {}).value || 'ar';
+    st.settings.category = (document.getElementById('c-cat') || {}).value || '';
+    A.Store.save();
+    A.toast(t('camp.saved'));
+    A.go('dashboard');
+  };
+
+  ACT.copy = function (text) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { A.toast(t('ideas.copied')); }, fallback);
+      } else fallback();
+    } catch (e) { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); A.toast(t('ideas.copied')); } catch (e2) { A.toast(t('common.error'), true); }
+      ta.remove();
+    }
+  };
+
+  ACT.regenIdeas = function () { A.render(); A.toast(A.S.lang === 'ar' ? 'أفكار محدّثة' : 'Idées régénérées'); };
+
+  ACT.signOut = function () {
+    A.Auth.logout().then(function () { A.S.guest = false; A.S.state = null; A.LS.del('fba.state'); location.hash = ''; A.render(); });
+  };
+
+  var armed = false;
+  ACT.deleteData = function () {
+    if (!armed) { armed = true; A.toast(t('set.confirm')); setTimeout(function () { armed = false; }, 4000); return; }
+    armed = false;
+    A.Store.reset().then(function () { A.toast(t('set.deleted')); A.go('onboarding'); });
+  };
+})();
+
+/* ===== js/main.js ===== */
+/* Follower Boost AI — démarrage */
+(function () {
+  'use strict';
+  var A = window.App, S = A.S;
+
+  function pickLang() {
+    var saved = A.LS.get('fba.lang', null);
+    if (saved === 'ar' || saved === 'fr') return saved;
+    var nav = (navigator.language || navigator.userLanguage || 'fr');
+    return String(nav).toLowerCase().indexOf('ar') === 0 ? 'ar' : 'fr';
+  }
+
+  function show() {
+    var boot = document.getElementById('boot');
+    var app = document.getElementById('app');
+    if (boot) boot.remove();
+    if (app) app.hidden = false;
+    A.render();
+    try { if (A.actions && A.actions.tick) A.actions.tick(false); } catch (e) {}
+  }
+
+  A.bootUser = function () {
+    return A.Auth.user().then(function (u) {
+      S.user = u;
+      var meta = (u && u.user_metadata) || {};
+      if (meta.fba) S.state = meta.fba;
+      else S.state = A.LS.get('fba.state', null) || A.blankState();
+      if (!S.state.lang) S.state.lang = S.lang;
+      S.guest = false;
+      return A.loadSnapshot(false);
+    }).then(function () {
+      if (!location.hash) location.hash = '#/dashboard';
+      show();
+    }).catch(function (e) {
+      A.Auth.save(null);
+      S.user = null;
+      S.state = null;
+      A.toast(A.t('err.session'), true);
+      show();
+    });
+  };
+
+  function start() {
+    S.lang = pickLang();
+    try {
+      var lp = new URLSearchParams(location.search).get('lang');
+      if (lp === 'ar' || lp === 'fr') S.lang = lp;
+    } catch (e) {}
+    A.loadSnapshot(false).then(function () {
+      return A.Auth.restore();
+    }).then(function (sess) {
+      if (sess && sess.access_token) return A.bootUser();
+      if (new URLSearchParams(location.search).has('demo')) {
+        A.S.guest = true;
+        A.S.state = A.LS.get('fba.state', null) || A.blankState();
+        if (!A.S.state.accounts.length) {
+          A.S.state.accounts.push({ id: 'acc-demo', platform: 'youtube', handle: 'seerahlight', url: 'https://www.youtube.com/@seerahlight', target: 1000, duration: 30, createdAt: new Date(Date.now() - 13 * 86400000).toISOString(), manualFollowers: null, history: [] });
+          A.S.state.activeId = 'acc-demo';
+        }
+        if (!location.hash) location.hash = '#/dashboard';
+      } else if (!location.hash) location.hash = '#/dashboard';
+      show();
+    }).catch(function () {
+      show();
+    });
+  }
+
+  window.addEventListener('error', function (e) {
+    if (e && e.message) { try { A.toast(A.t('common.error') + ' : ' + e.message, true); } catch (x) {} }
+  });
+  window.addEventListener('unhandledrejection', function () {});
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && document.getElementById('auth-submit') && document.activeElement &&
+        (document.activeElement.id === 'email' || document.activeElement.id === 'password')) {
+      A.actions.authSubmit();
+    }
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+
+</script>
+</body>
+</html>
