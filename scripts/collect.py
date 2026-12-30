@@ -144,7 +144,95 @@ def joined_date():
     return m.group(1) if m else None
 
 
-def rss_videos():
+def log(msg):
+    print('[collect] ' + str(msg), file=sys.stderr)
+
+
+AGE_RE = re.compile(r'(\d+)\s*(mo|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)\b', re.I)
+AGE_SECONDS = {'s': 1, 'sec': 1, 'second': 1, 'm': 60, 'min': 60, 'minute': 60,
+               'h': 3600, 'hr': 3600, 'hour': 3600, 'd': 86400, 'day': 86400,
+               'w': 604800, 'week': 604800, 'mo': 2592000, 'month': 2592000,
+               'y': 31536000, 'yr': 31536000, 'year': 31536000}
+
+
+def age_to_iso(age, now=None):
+    """'8h ago' / '2 days ago' -> approximate ISO publish time (UTC)."""
+    m = AGE_RE.search(age or '')
+    if not m:
+        return None
+    now = now or datetime.datetime.utcnow()
+    unit = m.group(2).lower().rstrip('s')
+    delta = AGE_SECONDS.get(unit, AGE_SECONDS.get(unit[:2], 86400)) * int(m.group(1))
+    return (now - datetime.timedelta(seconds=delta)).replace(microsecond=0).isoformat()
+
+
+def watch_details(vid):
+    """Exact views, likes and publish time straight from the public watch page.
+    More precise than the RSS feed, which under-reports view counts and is
+    currently refusing requests (503) anyway."""
+    html = get('https://www.youtube.com/watch?v=%s' % vid, attempts=2)
+    views = likes = published = None
+    m = re.search(r'"videoViewCountRenderer":\{"viewCount":\{"simpleText":"([^"]+)"', html)
+    if m:
+        views = human_count(re.sub(r'\s*views?\s*$', '', m.group(1).strip(), flags=re.I))
+    m = re.search(r'"likeCount":"?(\d[\d,]*)"?', html)
+    if m:
+        likes = int(m.group(1).replace(',', ''))
+    m = re.search(r'"(?:uploadDate|publishDate)":"([^"]+)"', html)
+    if m:
+        try:
+            dt = datetime.datetime.fromisoformat(m.group(1))
+            published = dt.astimezone(datetime.timezone.utc).replace(microsecond=0).isoformat()
+        except Exception:
+            published = m.group(1)
+    return views, likes, published
+
+
+def videos_from_tab(prev_videos=None):
+    """The 15 most recent uploads: list from the public /videos tab, numbers from
+    each watch page. Falls back to the previous values for anything it cannot read."""
+    tab = video_tab('@%s' % OWN_HANDLE)
+    known = {v.get('id'): v for v in (prev_videos or [])}
+    now = datetime.datetime.utcnow()
+    out = []
+    for t in tab[:15]:
+        vid = t.get('id')
+        k = known.get(vid) or {}
+        views = likes = published = None
+        try:
+            views, likes, published = watch_details(vid)
+        except Exception as e:
+            log('watch page failed for %s (%s)' % (vid, e))
+        out.append({
+            'id': vid, 'title': t.get('title') or k.get('title') or '',
+            'published': published or k.get('published') or age_to_iso(t.get('age'), now) or '',
+            'views': int(views) if views is not None else int(t.get('views') or k.get('views') or 0),
+            'likes': int(likes) if likes is not None else int(k.get('likes') or 0),
+            'format': t.get('format') or k.get('format') or fmt_key(t.get('title')),
+            'estimated': not (published or k.get('published')),
+        })
+        time.sleep(0.3)
+    return out
+
+
+def collect_videos(prev_videos=None):
+    """(videos, source). Never raises: the daily job must still produce data."""
+    if not os.environ.get('FBA_FORCE_RSS'):
+        try:
+            vids = videos_from_tab(prev_videos)
+            if vids:
+                return vids, 'tab'
+        except Exception as e:
+            log('videos tab unavailable (%s) - trying the RSS feed' % e)
+    try:
+        return _rss_videos_raw(), 'rss'
+    except Exception as e:
+        log('rss feed unavailable (%s)' % e)
+    log('no video source available - keeping the previous video list')
+    return list(prev_videos or []), 'previous'
+
+
+def _rss_videos_raw():
     xml = get('https://www.youtube.com/feeds/videos.xml?channel_id=%s' % CHANNEL_ID)
     root = ET.fromstring(xml)
     ns = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/schemas/2015',
@@ -183,8 +271,13 @@ def fmt_key(title):
 
 
 def video_tab(handle):
-    html = get('https://www.youtube.com/%s/videos' % handle)
-    d = initial_data(html)
+    d = None
+    for attempt in range(3):
+        html = get('https://www.youtube.com/%s/videos' % handle)
+        d = initial_data(html)
+        if d:
+            break
+        time.sleep(4 + 4 * attempt)
     out = []
     if not d:
         return out
@@ -204,10 +297,13 @@ def video_tab(handle):
                             meta.append(c)
                 break
         views = 0
-        try:
-            views = int(re.sub(r'[^0-9]', '', meta[0]) or 0)
-        except Exception:
-            pass
+        for txt in meta:
+            if re.search(r'ago', txt or '', re.I):
+                continue
+            mview = re.match(r'^([0-9][0-9.,]*\s*(?:thousand|million|[kmb])?)\b', (txt or '').strip(), re.I)
+            if mview:
+                views = int(human_count(mview.group(1)) or 0)
+                break
         out.append({'id': lv.get('contentId'), 'title': title or '', 'views': views,
                     'age': meta[1] if len(meta) > 1 else '', 'format': fmt_key(title or '')})
     return out
@@ -247,9 +343,26 @@ def read_current_snapshot():
 
 
 def build_snapshot(prev):
+    prev_yt = prev.get('youtube') or {}
     stats = header_stats('@%s' % OWN_HANDLE)
-    videos = rss_videos()
-    tab = video_tab('@%s' % OWN_HANDLE)
+    videos, vsource = collect_videos(prev_yt.get('recent'))
+    try:
+        tab = video_tab('@%s' % OWN_HANDLE)
+    except Exception as e:
+        log('videos tab unavailable (%s) - keeping the previous list' % e)
+        tab = prev_yt.get('videosTab') or []
+    try:
+        joined = joined_date() or prev_yt.get('joined')
+    except Exception as e:
+        log('joined date unavailable (%s)' % e)
+        joined = prev_yt.get('joined')
+    try:
+        trends = [{'query': q, 'items': search_top(q)} for q in QUERIES]
+        if not any(t['items'] for t in trends):
+            raise ValueError('no trend results')
+    except Exception as e:
+        log('trends unavailable (%s) - keeping the previous ones' % e)
+        trends = prev.get('trends') or []
 
     by_fmt = {}
     for v in videos:
@@ -297,19 +410,21 @@ def build_snapshot(prev):
             'subscribersText': stats.get('subscribers_text'),
             'videos': parse_count(stats.get('videos_text')),
             'videosText': stats.get('videos_text'),
-            'joined': joined_date(),
+            'joined': joined,
             'description': (prev.get('youtube') or {}).get('description', ''),
             'recent': videos, 'recentCount': len(videos),
             'recentViews': total_views, 'recentLikes': total_likes,
             'engagementRate': round(100 * total_likes / max(1, total_views), 2),
             'avgViews': round(total_views / len(videos), 1) if videos else 0,
             'formats': formats, 'hourPerf': hours, 'videosTab': tab,
-            'source': 'youtube.com channel page + public RSS feed',
+            'source': {'tab': 'youtube.com public channel + videos tab + each watch page (views, likes, publish time)',
+                       'rss': 'youtube.com channel page + public RSS feed',
+                       'previous': 'youtube.com channel page (video list carried over: sources unavailable)'}[vsource],
             'method': 'public pages, no login',
         },
         'instagram': (prev.get('instagram') if (prev.get('instagram') or {}).get('handle') else DEFAULT_INSTAGRAM),
         'competitors': competitors,
-        'trends': [{'query': q, 'items': search_top(q)} for q in QUERIES],
+        'trends': trends,
         'sources': [
             'https://www.youtube.com/@%s' % OWN_HANDLE,
             'https://www.youtube.com/feeds/videos.xml?channel_id=%s' % CHANNEL_ID,
