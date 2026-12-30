@@ -178,6 +178,15 @@ def watch_details(vid):
     m = re.search(r'"likeCount":"?(\d[\d,]*)"?', html)
     if m:
         likes = int(m.group(1).replace(',', ''))
+    if likes is None:
+        # newer layouts only expose the like count inside the button's label
+        m = re.search(r'like this video along with ([\d,.]+)\s*(thousand|million|[KM])?\s*other people', html)
+        if m:
+            num = m.group(1) if m.group(2) else m.group(1).replace(',', '')
+            likes = human_count((num + ' ' + (m.group(2) or '')).strip())
+            likes = int(likes) if likes is not None else None
+        elif re.search(r'like this video\b', html):
+            likes = 1
     m = re.search(r'"(?:uploadDate|publishDate)":"([^"]+)"', html)
     if m:
         try:
