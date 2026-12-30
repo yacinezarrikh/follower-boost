@@ -180,7 +180,7 @@ def watch_details(vid):
         likes = int(m.group(1).replace(',', ''))
     if likes is None:
         # newer layouts only expose the like count inside the button's label
-        m = re.search(r'like this video along with ([\d,.]+)\s*(thousand|million|[KM])?\s*other people', html)
+        m = re.search(r'like this video along with ([\d,.]+)\s*(thousand|million|[KM])?\s*other people?', html)
         if m:
             num = m.group(1) if m.group(2) else m.group(1).replace(',', '')
             likes = human_count((num + ' ' + (m.group(2) or '')).strip())
