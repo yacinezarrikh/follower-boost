@@ -1,15 +1,15 @@
 {
  "date": "2026-12-30",
- "generatedAt": "2026-12-30T06:00:47.074Z",
- "snapshotAt": "2026-12-30T06:00:46Z",
+ "generatedAt": "2026-12-30T06:08:31.043Z",
+ "snapshotAt": "2026-12-30T06:08:29Z",
  "platform": {
   "youtube": "seerahlight",
   "instagram": "lightseerah"
  },
  "metrics": {
   "subscribers": 36,
-  "videos": 67,
-  "channelAvgViews": 102,
+  "videos": 68,
+  "channelAvgViews": 100,
   "bestFormat": "dhikr",
   "bestHourUtc": 6
  },
@@ -22,18 +22,18 @@
    "format": "dhikr",
    "time": 6,
    "title": {
-    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (989 vues)",
-    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (989 مشاهدة)"
+    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (990 vues)",
+    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (990 مشاهدة)"
    },
    "body": {
     "fr": "Publier aujourd’hui à 06:00 UTC (07:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.",
     "ar": "انشر اليوم على 06:00 UTC (07:00 Maroc) محتوى « ذكر »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
    },
    "why": {
-    "fr": "Ce format fait 250 vues en moyenne contre 102 pour la chaîne, sur 6 vidéos.",
-    "ar": "هذا الشكل يحقق 250 مشاهدة في المتوسط مقابل 102 للقناة، على 6 فيديوهات."
+    "fr": "Ce format fait 242 vues en moyenne contre 100 pour la chaîne, sur 6 vidéos.",
+    "ar": "هذا الشكل يحقق 242 مشاهدة في المتوسط مقابل 100 للقناة، على 6 فيديوهات."
    },
-   "evidence": "format=dhikr avg=250 channelAvg=102",
+   "evidence": "format=dhikr avg=242 channelAvg=100",
    "needsGoAhead": true,
    "goAhead": {
     "fr": "La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.",
@@ -66,20 +66,25 @@
    "score": 30,
    "platform": "youtube",
    "kind": "retitle",
-   "format": "seerah_en",
+   "format": "dhikr",
    "title": {
-    "fr": "Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne",
+    "fr": "Réécrire le titre d’une vidéo faible et la republier en épingle de chaîne",
     "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
    },
    "body": {
-    "fr": "Titre actuel : « The men on the bench | Seerah Light Ep. 19 ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
-    "ar": "العنوان الحالي: « The men on the bench | Seerah Light Ep. 19 ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
+    "fr": "Titre actuel : « جلسة ذكر | لا حول ولا قوة إلا بالله 1000 مرة | صدقة جارية ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
+    "ar": "العنوان الحالي: « جلسة ذكر | لا حول ولا قوة إلا بالله 1000 مرة | صدقة جارية ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
    },
    "why": {
-    "fr": "Cette vidéo fait 2 vues pour 102 de moyenne : le clic est le goulot.",
-    "ar": "هذا الفيديو يحقق 2 مشاهدة مقابل 102 في المتوسط: النقر هو العائق."
+    "fr": "Cette vidéo fait 54 vues après 3 jours, contre 242 de moyenne pour le format « Dhikr » : le clic est le goulot.",
+    "ar": "هذا الفيديو يحقق 54 مشاهدة بعد 3 يوماً، مقابل 242 في المتوسط لشكل « ذكر »: النقر هو العائق."
    },
-   "evidence": "worstVideo=2ZphpNvnWwA views=2",
+   "evidence": "worstVideo=HdmEot-5Ikc views=54 formatAvg=242 days=3",
+   "needsGoAhead": true,
+   "goAhead": {
+    "fr": "La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.",
+    "ar": "سلسلة الذكر موقوفة بقرارك: هذا الاقتراح ينتظر موافقتك، ولا يُنفَّذ من تلقاء نفسه."
+   },
    "rank": 3
   },
   {
@@ -99,11 +104,15 @@
     "fr": "La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».",
     "ar": "أكثر فيديو مشاهدة في المجال على « قصة النبي محمد »: « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… »."
    },
-   "evidence": "topTrendViews=108732115",
+   "evidence": "topTrendViews=108732145",
    "rank": 4
   }
  ],
  "notes": [
+  {
+   "fr": "7 vidéo(s) de moins de 3 jours écartée(s) du changement de titre : trop récentes pour que le nombre de vues dise quelque chose du titre.",
+   "ar": "تم استثناء 7 فيديو أقل من 3 أيام من تغيير العنوان: أحدث من أن يقول عدد المشاهدات شيئاً عن العنوان."
+  },
   {
    "fr": "« Savants » est en pause de son fait jusqu’au 5 janvier : aucune consigne ne porte sur ce format avant cette date.",
    "ar": "«العلماء» موقوف بقراره حتى 5 يناير: لا توجيهات على هذا الشكل قبل ذلك."

@@ -1,22 +1,24 @@
-ACTIONS DU JOUR — 2026-12-30 (données du 2026-12-30T06:00:46Z)
+ACTIONS DU JOUR — 2026-12-30 (données du 2026-12-30T06:08:29Z)
 YouTube @seerahlight · Instagram @lightseerah
-Métriques : 36 abonnés · 67 vidéos · 102 vues/vidéo · meilleur format dhikr · meilleure heure 6:00 UTC
+Métriques : 36 abonnés · 68 vidéos · 100 vues/vidéo · meilleur format dhikr · meilleure heure 6:00 UTC
 
-1. [youtube / publish] Nouvelle vidéo « Dhikr » — même angle que la meilleure (989 vues)
+1. [youtube / publish] Nouvelle vidéo « Dhikr » — même angle que la meilleure (990 vues)
    → Publier aujourd’hui à 06:00 UTC (07:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.
-   pourquoi : Ce format fait 250 vues en moyenne contre 102 pour la chaîne, sur 6 vidéos.
-   preuve : format=dhikr avg=250 channelAvg=102
+   pourquoi : Ce format fait 242 vues en moyenne contre 100 pour la chaîne, sur 6 vidéos.
+   preuve : format=dhikr avg=242 channelAvg=100
    À VALIDER PAR LUI : La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.
 2. [instagram / publish] Un reel de l’extrait du jour, avec l’appel à suivre à l’écran (2 s)
    → Réutiliser l’extrait publié sur YouTube, ajouter une dernière image « تابع للحلقة القادمة » et publier à 18:00 Maroc.
    pourquoi : 12 publications et 0 abonné : le contenu circule, la conversion n’a jamais été demandée.
    preuve : ig followers=0 posts=12
-3. [youtube / retitle] Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne
-   → Titre actuel : « The men on the bench | Seerah Light Ep. 19 ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.
-   pourquoi : Cette vidéo fait 2 vues pour 102 de moyenne : le clic est le goulot.
-   preuve : worstVideo=2ZphpNvnWwA views=2
+3. [youtube / retitle] Réécrire le titre d’une vidéo faible et la republier en épingle de chaîne
+   → Titre actuel : « جلسة ذكر | لا حول ولا قوة إلا بالله 1000 مرة | صدقة جارية ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.
+   pourquoi : Cette vidéo fait 54 vues après 3 jours, contre 242 de moyenne pour le format « Dhikr » : le clic est le goulot.
+   preuve : worstVideo=HdmEot-5Ikc views=54 formatAvg=242 days=3
+   À VALIDER PAR LUI : La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.
 4. [youtube / format] Reprendre le format qui explose chez « استوديو النشامى للإنتاج الفني » (108.7M vues)
    → Une vidéo de 60 s, une seule scène historique, une phrase par plan, le texte incrusté. Même sujet que l’épisode du jour, monté dans ce style.
    pourquoi : La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».
-   preuve : topTrendViews=108732115
+   preuve : topTrendViews=108732145
+! 7 vidéo(s) de moins de 3 jours écartée(s) du changement de titre : trop récentes pour que le nombre de vues dise quelque chose du titre.
 ! « Savants » est en pause de son fait jusqu’au 5 janvier : aucune consigne ne porte sur ce format avant cette date.
