@@ -1,0 +1,123 @@
+{
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-30T05:37:38.644Z",
+ "snapshotAt": "2026-12-30T05:37:38Z",
+ "platform": {
+  "youtube": "seerahlight",
+  "instagram": "lightseerah"
+ },
+ "metrics": {
+  "subscribers": 36,
+  "videos": 67,
+  "channelAvgViews": 102,
+  "bestFormat": "dhikr",
+  "bestHourUtc": 5
+ },
+ "items": [
+  {
+   "id": "double-down",
+   "score": 80,
+   "platform": "youtube",
+   "kind": "publish",
+   "format": "dhikr",
+   "time": 5,
+   "title": {
+    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (977 vues)",
+    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (977 مشاهدة)"
+   },
+   "body": {
+    "fr": "Publier aujourd’hui à 05:00 UTC (06:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.",
+    "ar": "انشر اليوم على 05:00 UTC (06:00 Maroc) محتوى « ذكر »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
+   },
+   "why": {
+    "fr": "Ce format fait 248 vues en moyenne contre 102 pour la chaîne, sur 6 vidéos.",
+    "ar": "هذا الشكل يحقق 248 مشاهدة في المتوسط مقابل 102 للقناة، على 6 فيديوهات."
+   },
+   "evidence": "format=dhikr avg=248 channelAvg=102",
+   "rank": 1
+  },
+  {
+   "id": "ig-cta",
+   "score": 70,
+   "platform": "instagram",
+   "kind": "publish",
+   "title": {
+    "fr": "Un reel de l’extrait du jour, avec l’appel à suivre à l’écran (2 s)",
+    "ar": "ريل من مقتطف اليوم، مع طلب المتابعة على الشاشة (ثانيتان)"
+   },
+   "body": {
+    "fr": "Réutiliser l’extrait publié sur YouTube, ajouter une dernière image « تابع للحلقة القادمة » et publier à 18:00 Maroc.",
+    "ar": "أعد استخدام المقتطف المنشور على يوتيوب، أضف صورة أخيرة «تابع للحلقة القادمة» وانشر على 18:00 بتوقيت المغرب."
+   },
+   "why": {
+    "fr": "12 publications et 0 abonné : le contenu circule, la conversion n’a jamais été demandée.",
+    "ar": "12 منشوراً و0 متابعاً: المحتوى ينتشر، لكن التحويل لم يُطلب قط."
+   },
+   "evidence": "ig followers=0 posts=12",
+   "rank": 2
+  },
+  {
+   "id": "move-slot",
+   "score": 60,
+   "platform": "youtube",
+   "kind": "schedule",
+   "format": "scholars",
+   "time": 5,
+   "title": {
+    "fr": "Déplacer « Savants » de 20:00 UTC (21:00 Maroc) à 05:00 UTC (06:00 Maroc)",
+    "ar": "انقل « العلماء » من 20:00 UTC (21:00 Maroc) إلى 05:00 UTC (06:00 Maroc)"
+   },
+   "body": {
+    "fr": "Garder le même contenu, changer seulement l’heure d’aujourd’hui, et comparer demain.",
+    "ar": "نفس المحتوى، غيّر فقط ساعة النشر اليوم، وقارن غداً."
+   },
+   "why": {
+    "fr": "Le créneau 05:00 UTC (06:00 Maroc) fait 203 vues, celui de 20:00 UTC (21:00 Maroc) fait 0.",
+    "ar": "الوقت 05:00 UTC (06:00 Maroc) يحقق 203 مشاهدة، ووقت 20:00 UTC (21:00 Maroc) يحقق 0."
+   },
+   "evidence": "bestHour=5 avg=203 worstHour=20 avg=0",
+   "rank": 3
+  },
+  {
+   "id": "competitor-gap",
+   "score": 45,
+   "platform": "youtube",
+   "kind": "format",
+   "title": {
+    "fr": "Reprendre le format qui explose chez « استوديو النشامى للإنتاج الفني » (108.7M vues)",
+    "ar": "أعد إنتاج الشكل الذي ينجح عند « استوديو النشامى للإنتاج الفني » (108.7 مليون مشاهدة)"
+   },
+   "body": {
+    "fr": "Une vidéo de 60 s, une seule scène historique, une phrase par plan, le texte incrusté. Même sujet que l’épisode du jour, monté dans ce style.",
+    "ar": "فيديو 60 ثانية، مشهد تاريخي واحد، جملة لكل لقطة، النص مدمج. نفس موضوع حلقة اليوم، بنفس هذا الأسلوب."
+   },
+   "why": {
+    "fr": "La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».",
+    "ar": "أكثر فيديو مشاهدة في المجال على « قصة النبي محمد »: « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… »."
+   },
+   "evidence": "topTrendViews=108731994",
+   "rank": 4
+  },
+  {
+   "id": "retitle",
+   "score": 30,
+   "platform": "youtube",
+   "kind": "retitle",
+   "title": {
+    "fr": "Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne",
+    "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
+   },
+   "body": {
+    "fr": "Titre actuel : « Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Lig ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
+    "ar": "العنوان الحالي: « Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Lig ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
+   },
+   "why": {
+    "fr": "Cette vidéo fait 0 vues pour 102 de moyenne : le clic est le goulot.",
+    "ar": "هذا الفيديو يحقق 0 مشاهدة مقابل 102 في المتوسط: النقر هو العائق."
+   },
+   "evidence": "worstVideo=cRq4vv3V6TU views=0",
+   "rank": 5
+  }
+ ],
+ "notes": []
+}

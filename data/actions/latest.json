@@ -1,17 +1,17 @@
 {
- "date": "2026-12-29",
- "generatedAt": "2026-12-29T19:44:49.427Z",
- "snapshotAt": "2026-12-29T19:44:47Z",
+ "date": "2026-12-30",
+ "generatedAt": "2026-12-30T05:37:38.644Z",
+ "snapshotAt": "2026-12-30T05:37:38Z",
  "platform": {
   "youtube": "seerahlight",
   "instagram": "lightseerah"
  },
  "metrics": {
   "subscribers": 36,
-  "videos": 65,
-  "channelAvgViews": 41,
-  "bestFormat": "clip",
-  "bestHourUtc": 9
+  "videos": 67,
+  "channelAvgViews": 102,
+  "bestFormat": "dhikr",
+  "bestHourUtc": 5
  },
  "items": [
   {
@@ -19,21 +19,21 @@
    "score": 80,
    "platform": "youtube",
    "kind": "publish",
-   "format": "clip",
-   "time": 9,
+   "format": "dhikr",
+   "time": 5,
    "title": {
-    "fr": "Extrait de l’épisode 14 — même structure que « القليل الدائم — مقتطف من الحلقة الثامنة »",
-    "ar": "مقتطف من الحلقة 14 — بنفس بنية « القليل الدائم — مقتطف من الحلقة الثامنة »"
+    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (977 vues)",
+    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (977 مشاهدة)"
    },
    "body": {
-    "fr": "Publier aujourd’hui à 09:00 UTC (10:00 Maroc) un contenu « Extrait », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.",
-    "ar": "انشر اليوم على 09:00 UTC (10:00 Maroc) محتوى « مقتطف »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
+    "fr": "Publier aujourd’hui à 05:00 UTC (06:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.",
+    "ar": "انشر اليوم على 05:00 UTC (06:00 Maroc) محتوى « ذكر »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
    },
    "why": {
-    "fr": "Ce format fait 91 vues en moyenne contre 41 pour la chaîne, sur 2 vidéos.",
-    "ar": "هذا الشكل يحقق 91 مشاهدة في المتوسط مقابل 41 للقناة، على 2 فيديوهات."
+    "fr": "Ce format fait 248 vues en moyenne contre 102 pour la chaîne, sur 6 vidéos.",
+    "ar": "هذا الشكل يحقق 248 مشاهدة في المتوسط مقابل 102 للقناة، على 6 فيديوهات."
    },
-   "evidence": "format=clip avg=91 channelAvg=41",
+   "evidence": "format=dhikr avg=248 channelAvg=102",
    "rank": 1
   },
   {
@@ -57,23 +57,25 @@
    "rank": 2
   },
   {
-   "id": "retitle",
-   "score": 30,
+   "id": "move-slot",
+   "score": 60,
    "platform": "youtube",
-   "kind": "retitle",
+   "kind": "schedule",
+   "format": "scholars",
+   "time": 5,
    "title": {
-    "fr": "Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne",
-    "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
+    "fr": "Déplacer « Savants » de 20:00 UTC (21:00 Maroc) à 05:00 UTC (06:00 Maroc)",
+    "ar": "انقل « العلماء » من 20:00 UTC (21:00 Maroc) إلى 05:00 UTC (06:00 Maroc)"
    },
    "body": {
-    "fr": "Titre actuel : « الاستعداد لرمضان: الجار والفقير على المائدة — الحلقة 11 ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
-    "ar": "العنوان الحالي: « الاستعداد لرمضان: الجار والفقير على المائدة — الحلقة 11 ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
+    "fr": "Garder le même contenu, changer seulement l’heure d’aujourd’hui, et comparer demain.",
+    "ar": "نفس المحتوى، غيّر فقط ساعة النشر اليوم، وقارن غداً."
    },
    "why": {
-    "fr": "Cette vidéo fait 0 vues pour 41 de moyenne : le clic est le goulot.",
-    "ar": "هذا الفيديو يحقق 0 مشاهدة مقابل 41 في المتوسط: النقر هو العائق."
+    "fr": "Le créneau 05:00 UTC (06:00 Maroc) fait 203 vues, celui de 20:00 UTC (21:00 Maroc) fait 0.",
+    "ar": "الوقت 05:00 UTC (06:00 Maroc) يحقق 203 مشاهدة، ووقت 20:00 UTC (21:00 Maroc) يحقق 0."
    },
-   "evidence": "worstVideo=Oa-667KwyBo views=0",
+   "evidence": "bestHour=5 avg=203 worstHour=20 avg=0",
    "rank": 3
   },
   {
@@ -93,28 +95,27 @@
     "fr": "La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».",
     "ar": "أكثر فيديو مشاهدة في المجال على « قصة النبي محمد »: « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… »."
    },
-   "evidence": "topTrendViews=108714525",
+   "evidence": "topTrendViews=108731994",
    "rank": 4
   },
   {
-   "id": "stop-dead",
-   "score": 35,
+   "id": "retitle",
+   "score": 30,
    "platform": "youtube",
-   "kind": "stop",
-   "format": "scholars",
+   "kind": "retitle",
    "title": {
-    "fr": "Suspendre « Savants » pendant une semaine",
-    "ar": "أوقف « العلماء » لمدة أسبوع"
+    "fr": "Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne",
+    "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
    },
    "body": {
-    "fr": "Ne pas produire ce format aujourd’hui ; le temps libéré va au format qui marche.",
-    "ar": "لا تنتج هذا الشكل اليوم؛ الوقت المحرر يذهب للشكل الناجح."
+    "fr": "Titre actuel : « Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Lig ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
+    "ar": "العنوان الحالي: « Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Lig ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
    },
    "why": {
-    "fr": "2 vidéos de ce format totalisent 0 vues en moyenne. Ce n’est pas un problème de qualité mais de demande.",
-    "ar": "2 فيديوهات من هذا الشكل بمعدل 0 مشاهدة. المشكلة ليست الجودة بل الطلب."
+    "fr": "Cette vidéo fait 0 vues pour 102 de moyenne : le clic est le goulot.",
+    "ar": "هذا الفيديو يحقق 0 مشاهدة مقابل 102 في المتوسط: النقر هو العائق."
    },
-   "evidence": "format=scholars avg=0 n=2",
+   "evidence": "worstVideo=cRq4vv3V6TU views=0",
    "rank": 5
   }
  ],
