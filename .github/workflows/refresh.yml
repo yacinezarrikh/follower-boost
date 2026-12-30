@@ -29,7 +29,16 @@ jobs:
           python-version: '3.12'
 
       - name: Collect public data
-        run: python scripts/collect.py
+        run: |
+          for attempt in 1 2 3; do
+            if python scripts/collect.py; then
+              exit 0
+            fi
+            echo "collecte: tentative $attempt echouee, nouvel essai dans 30 s"
+            sleep 30
+          done
+          echo "collecte: echec apres 3 tentatives"
+          exit 1
 
       - name: Build today's action list
         run: node js/actions.js --from index.html --out data/actions
