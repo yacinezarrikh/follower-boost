@@ -6,7 +6,7 @@ index.html, et écrit un point d'historique par jour (90 jours conservés).
 
 Aucune connexion à un compte, aucune action sur une plateforme, aucune clé.
 """
-import json, os, re, sys, datetime, urllib.request, urllib.error, xml.etree.ElementTree as ET
+import json, os, re, sys, time, datetime, urllib.request, urllib.error, xml.etree.ElementTree as ET
 
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/122.0 Safari/537.36')
@@ -34,13 +34,22 @@ DEFAULT_INSTAGRAM = {
 }
 
 
-def get(url, timeout=40):
-    req = urllib.request.Request(url, headers={
-        'User-Agent': UA,
-        'Accept-Language': 'en-US,en;q=0.9',
-    })
-    with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.read().decode('utf-8', 'ignore')
+def get(url, timeout=40, attempts=3):
+    """Fetch a public page, with retries: YouTube answers 503 under load."""
+    last = None
+    for i in range(attempts):
+        req = urllib.request.Request(url, headers={
+            'User-Agent': UA,
+            'Accept-Language': 'en-US,en;q=0.9',
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read().decode('utf-8', 'ignore')
+        except Exception as e:
+            last = e
+            if i < attempts - 1:
+                time.sleep(3 + 4 * i)
+    raise last
 
 
 def walk(o):
