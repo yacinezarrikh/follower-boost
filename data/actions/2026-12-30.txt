@@ -1,4 +1,4 @@
-ACTIONS DU JOUR — 2026-12-30 (données du 2026-12-30T05:44:13Z)
+ACTIONS DU JOUR — 2026-12-30 (données du 2026-12-30T05:46:19Z)
 YouTube @seerahlight · Instagram @lightseerah
 Métriques : 36 abonnés · 67 vidéos · 102 vues/vidéo · meilleur format dhikr · meilleure heure 5:00 UTC
 
@@ -17,7 +17,7 @@ Métriques : 36 abonnés · 67 vidéos · 102 vues/vidéo · meilleur format dhi
 4. [youtube / format] Reprendre le format qui explose chez « استوديو النشامى للإنتاج الفني » (108.7M vues)
    → Une vidéo de 60 s, une seule scène historique, une phrase par plan, le texte incrusté. Même sujet que l’épisode du jour, monté dans ce style.
    pourquoi : La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».
-   preuve : topTrendViews=108732031
+   preuve : topTrendViews=108732054
 5. [youtube / retitle] Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne
    → Titre actuel : « Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Lig ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.
    pourquoi : Cette vidéo fait 0 vues pour 102 de moyenne : le clic est le goulot.
