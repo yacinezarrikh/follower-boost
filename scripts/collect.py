@@ -217,6 +217,7 @@ def videos_from_tab(prev_videos=None):
             'published': published or k.get('published') or age_to_iso(t.get('age'), now) or '',
             'views': int(views) if views is not None else int(t.get('views') or k.get('views') or 0),
             'likes': int(likes) if likes is not None else int(k.get('likes') or 0),
+            'likesKnown': likes is not None,
             'format': t.get('format') or k.get('format') or fmt_key(t.get('title')),
             'estimated': not (published or k.get('published')),
         })
@@ -398,6 +399,12 @@ def build_snapshot(prev):
 
     total_views = sum(v['views'] for v in videos)
     total_likes = sum(v['likes'] for v in videos)
+    # YouTube ne renvoie le compteur de likes que pour une partie des vidéos :
+    # l'engagement se calcule sur celles-là seulement, et le snapshot le dit.
+    measured = [v for v in videos if v.get('likesKnown')]
+    m_views = sum(v['views'] for v in measured)
+    m_likes = sum(v['likes'] for v in measured)
+    engagement = round(100 * m_likes / m_views, 2) if m_views else 0
 
     competitors = []
     for c in COMPETITORS:
@@ -423,7 +430,9 @@ def build_snapshot(prev):
             'description': (prev.get('youtube') or {}).get('description', ''),
             'recent': videos, 'recentCount': len(videos),
             'recentViews': total_views, 'recentLikes': total_likes,
-            'engagementRate': round(100 * total_likes / max(1, total_views), 2),
+            'engagementRate': engagement,
+            'likesMeasured': m_likes, 'likesMeasuredCount': len(measured),
+            'viewsMeasured': m_views,
             'avgViews': round(total_views / len(videos), 1) if videos else 0,
             'formats': formats, 'hourPerf': hours, 'videosTab': tab,
             'source': {'tab': 'youtube.com public channel + videos tab + each watch page (views, likes, publish time)',
