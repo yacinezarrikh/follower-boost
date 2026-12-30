@@ -1621,33 +1621,55 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
     };
   }
 
+  // Une vidéo de deux heures n'a pas eu la chance d'être vue : son nombre de
+  // vues ne dit rien de son titre. Il faut trois jours pleins, et la comparaison
+  // se fait avec la moyenne du même format, pas avec le total de la chaîne.
+  var RETITLE_MIN_DAYS = 3;
+  var retitleSkips = { young: 0, noDate: 0, paused: 0 };
+
   function ruleRetitle(st, date) {
     var recent = st.recent || [];
+    retitleSkips = { young: 0, noDate: 0, paused: 0 };
     if (recent.length < 3) return null;
-    // ne pas viser une vidéo d'une série qu'il a mise en pause
-    var usable = recent.filter(function (v) {
-      var p = pauseFor(v.format || fmtKeyOf(v.title), date);
-      return !(p && p.until);
+    var now = Date.now();
+    var avgByFormat = {};
+    (st.formats || []).forEach(function (f) { avgByFormat[f.key] = f.avg; });
+    var usable = [];
+    recent.forEach(function (v) {
+      var key = v.format || fmtKeyOf(v.title);
+      var p = pauseFor(key, date);
+      if (p && p.until) { retitleSkips.paused++; return; }
+      var t = v.published ? Date.parse(v.published) : NaN;
+      if (isNaN(t)) { retitleSkips.noDate++; return; }
+      var days = (now - t) / 86400000;
+      if (days < RETITLE_MIN_DAYS) { retitleSkips.young++; return; }
+      usable.push({ v: v, key: key, days: days });
     });
     if (usable.length < 3) return null;
-    var worst = usable.slice().sort(function (a, b) { return (a.views || 0) - (b.views || 0); })[0];
-    if (!worst || (worst.views || 0) > st.channelAvg) return null;
+    var worst = null;
+    usable.forEach(function (u) {
+      var avg = avgByFormat[u.key] || 0;
+      if (!avg) return;
+      var ratio = (u.v.views || 0) / avg;
+      if (!worst || ratio < worst.ratio) worst = { u: u, ratio: ratio, avg: avg };
+    });
+    if (!worst || worst.ratio >= 0.8) return null;   // pas assez faible pour justifier un nouveau titre
+    var w = worst.u.v;
     return {
-      id: 'retitle', score: 30, platform: 'youtube', kind: 'retitle',
-      format: worst.format || fmtKeyOf(worst.title),
+      id: 'retitle', score: 30, platform: 'youtube', kind: 'retitle', format: worst.u.key,
       title: {
-        fr: 'Réécrire le titre d\u2019une vidéo faible et le republier en épingle de chaîne',
+        fr: 'Réécrire le titre d\u2019une vidéo faible et la republier en épingle de chaîne',
         ar: 'أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة'
       },
       body: {
-        fr: 'Titre actuel : « ' + String(worst.title).slice(0, 80) + ' ». Nouveau titre : la question que le spectateur se pose, sans numéro d\u2019épisode.',
-        ar: 'العنوان الحالي: « ' + String(worst.title).slice(0, 80) + ' ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة.'
+        fr: 'Titre actuel : « ' + String(w.title).slice(0, 80) + ' ». Nouveau titre : la question que le spectateur se pose, sans numéro d\u2019épisode.',
+        ar: 'العنوان الحالي: « ' + String(w.title).slice(0, 80) + ' ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة.'
       },
       why: {
-        fr: 'Cette vidéo fait ' + num(worst.views) + ' vues pour ' + num(st.channelAvg) + ' de moyenne : le clic est le goulot.',
-        ar: 'هذا الفيديو يحقق ' + num(worst.views) + ' مشاهدة مقابل ' + num(st.channelAvg) + ' في المتوسط: النقر هو العائق.'
+        fr: 'Cette vidéo fait ' + num(w.views) + ' vues après ' + Math.floor(worst.u.days) + ' jours, contre ' + num(worst.avg) + ' de moyenne pour le format « ' + label(worst.u.key).fr + ' » : le clic est le goulot.',
+        ar: 'هذا الفيديو يحقق ' + num(w.views) + ' مشاهدة بعد ' + Math.floor(worst.u.days) + ' يوماً، مقابل ' + num(worst.avg) + ' في المتوسط لشكل « ' + label(worst.u.key).ar + ' »: النقر هو العائق.'
       },
-      evidence: 'worstVideo=' + worst.id + ' views=' + num(worst.views)
+      evidence: 'worstVideo=' + w.id + ' views=' + num(w.views) + ' formatAvg=' + num(worst.avg) + ' days=' + Math.floor(worst.u.days)
     };
   }
 
@@ -1709,6 +1731,12 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
       notes.push({
         fr: 'Aucune donnée récente : la liste ne peut pas être établie aujourd\u2019hui.',
         ar: 'لا توجد بيانات حديثة: لا يمكن بناء القائمة اليوم.'
+      });
+    }
+    if (retitleSkips.young) {
+      notes.push({
+        fr: retitleSkips.young + ' vidéo(s) de moins de ' + RETITLE_MIN_DAYS + ' jours écartée(s) du changement de titre : trop récentes pour que le nombre de vues dise quelque chose du titre.',
+        ar: 'تم استثناء ' + retitleSkips.young + ' فيديو أقل من ' + RETITLE_MIN_DAYS + ' أيام من تغيير العنوان: أحدث من أن يقول عدد المشاهدات شيئاً عن العنوان.'
       });
     }
     if (pausedHits) {
