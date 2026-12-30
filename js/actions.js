@@ -32,6 +32,29 @@
   };
   function label(k) { return LABEL[k] || LABEL.other; }
 
+  // Séries que Yacine a mises en pause lui-même. Aucune action ne lui dit de
+  // publier, déplacer ou retitrer ces formats tant que la pause court ; une
+  // recommandation peut rester, mais elle attend son accord.
+  var PAUSES = {
+    scholars: {
+      until: '2027-01-05',
+      note: { fr: '« Savants » est en pause de ton fait jusqu\u2019au 5 janvier : aucune consigne sur ce format avant cette date.',
+              ar: '«العلماء» موقوف بقرارك حتى 5 يناير: لا توجيهات على هذا الشكل قبل ذلك.' }
+    },
+    dhikr: {
+      until: null, goAhead: true,
+      note: { fr: 'La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d\u2019elle-même.',
+              ar: 'سلسلة الذكر موقوفة بقرارك: هذا الاقتراح ينتظر موافقتك، ولا يُنفَّذ من تلقاء نفسه.' }
+    }
+  };
+
+  function pauseFor(key, date) {
+    var p = PAUSES[key];
+    if (!p) return null;
+    if (p.until && date > p.until) return null;
+    return p;
+  }
+
   function hourLabel(h) {
     var hh = String(h).padStart(2, '0');
     var local = (h + 1) % 24;
@@ -232,10 +255,17 @@
   function ruleRetitle(st, date) {
     var recent = st.recent || [];
     if (recent.length < 3) return null;
-    var worst = recent.slice().sort(function (a, b) { return (a.views || 0) - (b.views || 0); })[0];
+    // ne pas viser une vidéo d'une série qu'il a mise en pause
+    var usable = recent.filter(function (v) {
+      var p = pauseFor(v.format || fmtKeyOf(v.title), date);
+      return !(p && p.until);
+    });
+    if (usable.length < 3) return null;
+    var worst = usable.slice().sort(function (a, b) { return (a.views || 0) - (b.views || 0); })[0];
     if (!worst || (worst.views || 0) > st.channelAvg) return null;
     return {
       id: 'retitle', score: 30, platform: 'youtube', kind: 'retitle',
+      format: worst.format || fmtKeyOf(worst.title),
       title: {
         fr: 'Réécrire le titre d\u2019une vidéo faible et le republier en épingle de chaîne',
         ar: 'أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة'
@@ -269,6 +299,20 @@
 
     candidates.sort(function (a, b) { return b.score - a.score; });
 
+    // une série en pause (datée) ne reçoit aucune consigne
+    var pausedHits = 0;
+    candidates = candidates.filter(function (c) {
+      var p = c.format ? pauseFor(c.format, c.platform === 'youtube' ? date : date) : null;
+      if (p && p.until) { pausedHits++; return false; }
+      return true;
+    });
+
+    // une série arrêtée par lui : la recommandation reste, mais elle attend son accord
+    candidates.forEach(function (c) {
+      var p = c.format ? pauseFor(c.format, date) : null;
+      if (p && p.goAhead) { c.needsGoAhead = true; c.goAhead = p.note; }
+    });
+
     // une même cible ne reçoit pas deux consignes contradictoires
     var stopped = {};
     candidates.forEach(function (c) { if (c.kind === 'stop' && c.format) stopped[c.format] = true; });
@@ -296,6 +340,12 @@
       notes.push({
         fr: 'Aucune donnée récente : la liste ne peut pas être établie aujourd\u2019hui.',
         ar: 'لا توجد بيانات حديثة: لا يمكن بناء القائمة اليوم.'
+      });
+    }
+    if (pausedHits) {
+      notes.push({
+        fr: '« Savants » est en pause de son fait jusqu\u2019au 5 janvier : aucune consigne ne porte sur ce format avant cette date.',
+        ar: '«العلماء» موقوف بقراره حتى 5 يناير: لا توجيهات على هذا الشكل قبل ذلك.'
       });
     }
     var insufficient = picked.filter(function (p) { return p.insufficient; });
@@ -335,6 +385,7 @@
       out.push('   → ' + (it.body[L] || it.body.fr));
       out.push('   pourquoi : ' + (it.why[L] || it.why.fr));
       out.push('   preuve : ' + it.evidence);
+      if (it.needsGoAhead) out.push('   À VALIDER PAR LUI : ' + (it.goAhead ? (it.goAhead[L] || it.goAhead.fr) : ''));
     });
     (list.notes || []).forEach(function (n) { out.push('! ' + (n[L] || n.fr)); });
     return out.join('\n');
