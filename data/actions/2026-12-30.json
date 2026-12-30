@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
- "generatedAt": "2026-12-30T05:57:56.473Z",
- "snapshotAt": "2026-12-30T05:57:54Z",
+ "generatedAt": "2026-12-30T06:00:47.074Z",
+ "snapshotAt": "2026-12-30T06:00:46Z",
  "platform": {
   "youtube": "seerahlight",
   "instagram": "lightseerah"
@@ -34,6 +34,11 @@
     "ar": "هذا الشكل يحقق 250 مشاهدة في المتوسط مقابل 102 للقناة، على 6 فيديوهات."
    },
    "evidence": "format=dhikr avg=250 channelAvg=102",
+   "needsGoAhead": true,
+   "goAhead": {
+    "fr": "La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.",
+    "ar": "سلسلة الذكر موقوفة بقرارك: هذا الاقتراح ينتظر موافقتك، ولا يُنفَّذ من تلقاء نفسه."
+   },
    "rank": 1
   },
   {
@@ -57,25 +62,24 @@
    "rank": 2
   },
   {
-   "id": "move-slot",
-   "score": 60,
+   "id": "retitle",
+   "score": 30,
    "platform": "youtube",
-   "kind": "schedule",
-   "format": "scholars",
-   "time": 6,
+   "kind": "retitle",
+   "format": "seerah_en",
    "title": {
-    "fr": "Déplacer « Savants » de 10:00 UTC (11:00 Maroc) à 06:00 UTC (07:00 Maroc)",
-    "ar": "انقل « العلماء » من 10:00 UTC (11:00 Maroc) إلى 06:00 UTC (07:00 Maroc)"
+    "fr": "Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne",
+    "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
    },
    "body": {
-    "fr": "Garder le même contenu, changer seulement l’heure d’aujourd’hui, et comparer demain.",
-    "ar": "نفس المحتوى، غيّر فقط ساعة النشر اليوم، وقارن غداً."
+    "fr": "Titre actuel : « The men on the bench | Seerah Light Ep. 19 ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
+    "ar": "العنوان الحالي: « The men on the bench | Seerah Light Ep. 19 ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
    },
    "why": {
-    "fr": "Le créneau 06:00 UTC (07:00 Maroc) fait 250 vues, celui de 10:00 UTC (11:00 Maroc) fait 1.",
-    "ar": "الوقت 06:00 UTC (07:00 Maroc) يحقق 250 مشاهدة، ووقت 10:00 UTC (11:00 Maroc) يحقق 1."
+    "fr": "Cette vidéo fait 2 vues pour 102 de moyenne : le clic est le goulot.",
+    "ar": "هذا الفيديو يحقق 2 مشاهدة مقابل 102 في المتوسط: النقر هو العائق."
    },
-   "evidence": "bestHour=6 avg=250 worstHour=10 avg=1",
+   "evidence": "worstVideo=2ZphpNvnWwA views=2",
    "rank": 3
   },
   {
@@ -95,29 +99,14 @@
     "fr": "La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».",
     "ar": "أكثر فيديو مشاهدة في المجال على « قصة النبي محمد »: « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… »."
    },
-   "evidence": "topTrendViews=108732095",
+   "evidence": "topTrendViews=108732115",
    "rank": 4
-  },
-  {
-   "id": "retitle",
-   "score": 30,
-   "platform": "youtube",
-   "kind": "retitle",
-   "title": {
-    "fr": "Réécrire le titre d’une vidéo faible et le republier en épingle de chaîne",
-    "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
-   },
-   "body": {
-    "fr": "Titre actuel : « Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Lig ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
-    "ar": "العنوان الحالي: « Imam Muslim ibn al-Hajjaj: the scholar who asked who every name was | Seerah Lig ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
-   },
-   "why": {
-    "fr": "Cette vidéo fait 0 vues pour 102 de moyenne : le clic est le goulot.",
-    "ar": "هذا الفيديو يحقق 0 مشاهدة مقابل 102 في المتوسط: النقر هو العائق."
-   },
-   "evidence": "worstVideo=cRq4vv3V6TU views=0",
-   "rank": 5
   }
  ],
- "notes": []
+ "notes": [
+  {
+   "fr": "« Savants » est en pause de son fait jusqu’au 5 janvier : aucune consigne ne porte sur ce format avant cette date.",
+   "ar": "«العلماء» موقوف بقراره حتى 5 يناير: لا توجيهات على هذا الشكل قبل ذلك."
+  }
+ ]
 }
