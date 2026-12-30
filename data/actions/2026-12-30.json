@@ -1,7 +1,7 @@
 {
  "date": "2026-12-30",
- "generatedAt": "2026-12-30T05:46:19.271Z",
- "snapshotAt": "2026-12-30T05:46:19Z",
+ "generatedAt": "2026-12-30T05:57:56.473Z",
+ "snapshotAt": "2026-12-30T05:57:54Z",
  "platform": {
   "youtube": "seerahlight",
   "instagram": "lightseerah"
@@ -11,7 +11,7 @@
   "videos": 67,
   "channelAvgViews": 102,
   "bestFormat": "dhikr",
-  "bestHourUtc": 5
+  "bestHourUtc": 6
  },
  "items": [
   {
@@ -20,20 +20,20 @@
    "platform": "youtube",
    "kind": "publish",
    "format": "dhikr",
-   "time": 5,
+   "time": 6,
    "title": {
-    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (977 vues)",
-    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (977 مشاهدة)"
+    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (989 vues)",
+    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (989 مشاهدة)"
    },
    "body": {
-    "fr": "Publier aujourd’hui à 05:00 UTC (06:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.",
-    "ar": "انشر اليوم على 05:00 UTC (06:00 Maroc) محتوى « ذكر »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
+    "fr": "Publier aujourd’hui à 06:00 UTC (07:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.",
+    "ar": "انشر اليوم على 06:00 UTC (07:00 Maroc) محتوى « ذكر »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
    },
    "why": {
-    "fr": "Ce format fait 248 vues en moyenne contre 102 pour la chaîne, sur 6 vidéos.",
-    "ar": "هذا الشكل يحقق 248 مشاهدة في المتوسط مقابل 102 للقناة، على 6 فيديوهات."
+    "fr": "Ce format fait 250 vues en moyenne contre 102 pour la chaîne, sur 6 vidéos.",
+    "ar": "هذا الشكل يحقق 250 مشاهدة في المتوسط مقابل 102 للقناة، على 6 فيديوهات."
    },
-   "evidence": "format=dhikr avg=248 channelAvg=102",
+   "evidence": "format=dhikr avg=250 channelAvg=102",
    "rank": 1
   },
   {
@@ -62,20 +62,20 @@
    "platform": "youtube",
    "kind": "schedule",
    "format": "scholars",
-   "time": 5,
+   "time": 6,
    "title": {
-    "fr": "Déplacer « Savants » de 20:00 UTC (21:00 Maroc) à 05:00 UTC (06:00 Maroc)",
-    "ar": "انقل « العلماء » من 20:00 UTC (21:00 Maroc) إلى 05:00 UTC (06:00 Maroc)"
+    "fr": "Déplacer « Savants » de 10:00 UTC (11:00 Maroc) à 06:00 UTC (07:00 Maroc)",
+    "ar": "انقل « العلماء » من 10:00 UTC (11:00 Maroc) إلى 06:00 UTC (07:00 Maroc)"
    },
    "body": {
     "fr": "Garder le même contenu, changer seulement l’heure d’aujourd’hui, et comparer demain.",
     "ar": "نفس المحتوى، غيّر فقط ساعة النشر اليوم، وقارن غداً."
    },
    "why": {
-    "fr": "Le créneau 05:00 UTC (06:00 Maroc) fait 203 vues, celui de 20:00 UTC (21:00 Maroc) fait 0.",
-    "ar": "الوقت 05:00 UTC (06:00 Maroc) يحقق 203 مشاهدة، ووقت 20:00 UTC (21:00 Maroc) يحقق 0."
+    "fr": "Le créneau 06:00 UTC (07:00 Maroc) fait 250 vues, celui de 10:00 UTC (11:00 Maroc) fait 1.",
+    "ar": "الوقت 06:00 UTC (07:00 Maroc) يحقق 250 مشاهدة، ووقت 10:00 UTC (11:00 Maroc) يحقق 1."
    },
-   "evidence": "bestHour=5 avg=203 worstHour=20 avg=0",
+   "evidence": "bestHour=6 avg=250 worstHour=10 avg=1",
    "rank": 3
   },
   {
@@ -95,7 +95,7 @@
     "fr": "La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».",
     "ar": "أكثر فيديو مشاهدة في المجال على « قصة النبي محمد »: « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… »."
    },
-   "evidence": "topTrendViews=108732054",
+   "evidence": "topTrendViews=108732095",
    "rank": 4
   },
   {
