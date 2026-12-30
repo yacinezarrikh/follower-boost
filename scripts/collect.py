@@ -186,7 +186,7 @@ def watch_details(vid):
             likes = human_count((num + ' ' + (m.group(2) or '')).strip())
             likes = int(likes) if likes is not None else None
         elif re.search(r'like this video\b', html):
-            likes = 1
+            likes = 0  # YouTube omits the count when nobody has liked the video yet
     m = re.search(r'"(?:uploadDate|publishDate)":"([^"]+)"', html)
     if m:
         try:
