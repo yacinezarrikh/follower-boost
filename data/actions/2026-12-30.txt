@@ -1,8 +1,8 @@
-ACTIONS DU JOUR — 2026-12-30 (données du 2026-12-30T05:42:08Z)
+ACTIONS DU JOUR — 2026-12-30 (données du 2026-12-30T05:44:13Z)
 YouTube @seerahlight · Instagram @lightseerah
 Métriques : 36 abonnés · 67 vidéos · 102 vues/vidéo · meilleur format dhikr · meilleure heure 5:00 UTC
 
-1. [youtube / publish] Nouvelle vidéo « Dhikr » — même angle que la meilleure (979 vues)
+1. [youtube / publish] Nouvelle vidéo « Dhikr » — même angle que la meilleure (977 vues)
    → Publier aujourd’hui à 05:00 UTC (06:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.
    pourquoi : Ce format fait 248 vues en moyenne contre 102 pour la chaîne, sur 6 vidéos.
    preuve : format=dhikr avg=248 channelAvg=102
