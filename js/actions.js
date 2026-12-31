@@ -40,11 +40,6 @@
       until: '2027-01-05',
       note: { fr: '« Savants » est en pause de ton fait jusqu\u2019au 5 janvier : aucune consigne sur ce format avant cette date.',
               ar: '«العلماء» موقوف بقرارك حتى 5 يناير: لا توجيهات على هذا الشكل قبل ذلك.' }
-    },
-    dhikr: {
-      until: null, goAhead: true,
-      note: { fr: 'La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d\u2019elle-même.',
-              ar: 'سلسلة الذكر موقوفة بقرارك: هذا الاقتراح ينتظر موافقتك، ولا يُنفَّذ من تلقاء نفسه.' }
     }
   };
 
@@ -146,28 +141,53 @@
     };
   }
 
+  // Déplacer un format n'a de sens que si le créneau visé est libre : le créneau
+  // Dhikr (06:00 UTC) et le créneau Sîra anglaise (04:00 UTC) sont pris, on ne
+  // propose pas d'y poser un autre format.
   function ruleMoveSlot(st) {
-    var worstHighVolume = st.formats.filter(function (f) { return f.n >= 2; }).slice(-1)[0];
-    if (!worstHighVolume) return null;
-    var best = st.hours[0], worst = st.hours[st.hours.length - 1];
-    if (!best || !worst || best.hour === worst.hour) return null;
-    if (best.avg <= worst.avg * 1.5) return null;
+    var vids = (st.recent || []).filter(function (v) { return v.published && String(v.published).length >= 13; });
+    if (!vids.length) return null;
+    function hourOf(v) { return +String(v.published).slice(11, 13); }
+    function fmtOf(v) { return v.format || fmtKeyOf(v.title); }
+    var occ = {};
+    vids.forEach(function (v) { var h = hourOf(v); (occ[h] = occ[h] || {})[fmtOf(v)] = true; });
+
+    var cands = st.formats.filter(function (f) { return f.n >= 2; });
+    if (!cands.length) return null;
+    var weakest = cands[cands.length - 1];
+    var own = {};
+    vids.forEach(function (v) { if (fmtOf(v) === weakest.key) own[hourOf(v)] = true; });
+    var ownHours = Object.keys(own).map(Number);
+    if (!ownHours.length) return null;
+
+    var target = null;
+    (st.hours || []).forEach(function (h) {
+      if (ownHours.indexOf(h.hour) >= 0) return;
+      var others = Object.keys(occ[h.hour] || {}).filter(function (k) { return k !== weakest.key; });
+      if (others.length) return;               // créneau déjà pris par un autre format
+      if (!target || h.avg > target.avg) target = h;
+    });
+    if (!target) return null;                   // aucun créneau libre : on ne propose rien
+    if (target.avg <= weakest.avg * 1.5) return null;
+
+    var from = ownHours[0];
+    var taken = Object.keys(occ[target.hour] || {}).join(',') || 'libre';
     return {
-      id: 'move-slot', score: 30 + Math.min(30, (best.avg - worst.avg) / 4), platform: 'youtube', kind: 'schedule',
-      format: worstHighVolume.key, time: best.hour,
+      id: 'move-slot', score: 30 + Math.min(30, (target.avg - weakest.avg) / 4), platform: 'youtube', kind: 'schedule',
+      format: weakest.key, time: target.hour,
       title: {
-        fr: 'Déplacer « ' + label(worstHighVolume.key).fr + ' » de ' + hourLabel(worst.hour) + ' à ' + hourLabel(best.hour),
-        ar: 'انقل « ' + label(worstHighVolume.key).ar + ' » من ' + hourLabel(worst.hour) + ' إلى ' + hourLabel(best.hour)
+        fr: 'Déplacer « ' + label(weakest.key).fr + ' » de ' + hourLabel(from) + ' à ' + hourLabel(target.hour),
+        ar: 'انقل « ' + label(weakest.key).ar + ' » من ' + hourLabel(from) + ' إلى ' + hourLabel(target.hour)
       },
       body: {
-        fr: 'Garder le même contenu, changer seulement l\u2019heure d\u2019aujourd\u2019hui, et comparer demain.',
-        ar: 'نفس المحتوى، غيّر فقط ساعة النشر اليوم، وقارن غداً.'
+        fr: 'Garder le même contenu, changer seulement l\u2019heure d\u2019aujourd\u2019hui, et comparer demain. Le créneau visé est libre : ' + taken + '.',
+        ar: 'نفس المحتوى، غيّر فقط ساعة النشر اليوم، وقارن غداً. الوقت المستهدف حر: ' + taken + '.'
       },
       why: {
-        fr: 'Le créneau ' + hourLabel(best.hour) + ' fait ' + num(best.avg) + ' vues, celui de ' + hourLabel(worst.hour) + ' fait ' + num(worst.avg) + '.',
-        ar: 'الوقت ' + hourLabel(best.hour) + ' يحقق ' + num(best.avg) + ' مشاهدة، ووقت ' + hourLabel(worst.hour) + ' يحقق ' + num(worst.avg) + '.'
+        fr: 'Ce format fait ' + num(weakest.avg) + ' vues de moyenne à ' + hourLabel(from) + ' ; le créneau ' + hourLabel(target.hour) + ' fait ' + num(target.avg) + ' vues et n\u2019est occupé par aucun autre format.',
+        ar: 'هذا الشكل يحقق ' + num(weakest.avg) + ' مشاهدة في المتوسط على ' + hourLabel(from) + '؛ والوقت ' + hourLabel(target.hour) + ' يحقق ' + num(target.avg) + ' مشاهدة وغير مشغول بأي شكل آخر.'
       },
-      evidence: 'bestHour=' + best.hour + ' avg=' + num(best.avg) + ' worstHour=' + worst.hour + ' avg=' + num(worst.avg)
+      evidence: 'format=' + weakest.key + ' fromHour=' + from + ' avg=' + num(weakest.avg) + ' targetHour=' + target.hour + ' targetAvg=' + num(target.avg) + ' targetOccupancy=' + taken
     };
   }
 
