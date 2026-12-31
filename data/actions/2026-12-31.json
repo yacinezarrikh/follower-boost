@@ -1,7 +1,7 @@
 {
  "date": "2026-12-31",
- "generatedAt": "2026-12-31T04:43:53.089Z",
- "snapshotAt": "2026-12-31T04:43:52Z",
+ "generatedAt": "2026-12-31T05:34:15.532Z",
+ "snapshotAt": "2026-12-31T05:34:15Z",
  "platform": {
   "youtube": "seerahlight",
   "instagram": "lightseerah"
@@ -30,15 +30,10 @@
     "ar": "انشر اليوم على 06:00 UTC (07:00 Maroc) محتوى « ذكر »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
    },
    "why": {
-    "fr": "Ce format fait 74 vues en moyenne contre 28 pour la chaîne, sur 5 vidéos.",
-    "ar": "هذا الشكل يحقق 74 مشاهدة في المتوسط مقابل 28 للقناة، على 5 فيديوهات."
+    "fr": "Ce format fait 75 vues en moyenne contre 28 pour la chaîne, sur 5 vidéos.",
+    "ar": "هذا الشكل يحقق 75 مشاهدة في المتوسط مقابل 28 للقناة، على 5 فيديوهات."
    },
-   "evidence": "format=dhikr avg=74 channelAvg=28",
-   "needsGoAhead": true,
-   "goAhead": {
-    "fr": "La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.",
-    "ar": "سلسلة الذكر موقوفة بقرارك: هذا الاقتراح ينتظر موافقتك، ولا يُنفَّذ من تلقاء نفسه."
-   },
+   "evidence": "format=dhikr avg=75 channelAvg=28",
    "rank": 1
   },
   {
@@ -78,7 +73,7 @@
     "fr": "La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».",
     "ar": "أكثر فيديو مشاهدة في المجال على « قصة النبي محمد »: « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… »."
    },
-   "evidence": "topTrendViews=108812581",
+   "evidence": "topTrendViews=108812793",
    "rank": 3
   },
   {
@@ -96,38 +91,11 @@
     "ar": "العنوان الحالي: « جلسة ذكر | الله أكبر 1000 مرة | صدقة جارية ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
    },
    "why": {
-    "fr": "Cette vidéo fait 1 vues après 4 jours, contre 74 de moyenne pour le format « Dhikr » : le clic est le goulot.",
-    "ar": "هذا الفيديو يحقق 1 مشاهدة بعد 4 يوماً، مقابل 74 في المتوسط لشكل « ذكر »: النقر هو العائق."
+    "fr": "Cette vidéo fait 1 vues après 4 jours, contre 75 de moyenne pour le format « Dhikr » : le clic est le goulot.",
+    "ar": "هذا الفيديو يحقق 1 مشاهدة بعد 4 يوماً، مقابل 75 في المتوسط لشكل « ذكر »: النقر هو العائق."
    },
-   "evidence": "worstVideo=zVWYm8AZbC8 views=1 formatAvg=74 days=4",
-   "needsGoAhead": true,
-   "goAhead": {
-    "fr": "La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.",
-    "ar": "سلسلة الذكر موقوفة بقرارك: هذا الاقتراح ينتظر موافقتك، ولا يُنفَّذ من تلقاء نفسه."
-   },
+   "evidence": "worstVideo=zVWYm8AZbC8 views=1 formatAvg=75 days=4",
    "rank": 4
-  },
-  {
-   "id": "move-slot",
-   "score": 48.5,
-   "platform": "youtube",
-   "kind": "schedule",
-   "format": "other",
-   "time": 6,
-   "title": {
-    "fr": "Déplacer « Autre » de 04:00 UTC (05:00 Maroc) à 06:00 UTC (07:00 Maroc)",
-    "ar": "انقل « أخرى » من 04:00 UTC (05:00 Maroc) إلى 06:00 UTC (07:00 Maroc)"
-   },
-   "body": {
-    "fr": "Garder le même contenu, changer seulement l’heure d’aujourd’hui, et comparer demain.",
-    "ar": "نفس المحتوى، غيّر فقط ساعة النشر اليوم، وقارن غداً."
-   },
-   "why": {
-    "fr": "Le créneau 06:00 UTC (07:00 Maroc) fait 74 vues, celui de 04:00 UTC (05:00 Maroc) fait 0.",
-    "ar": "الوقت 06:00 UTC (07:00 Maroc) يحقق 74 مشاهدة، ووقت 04:00 UTC (05:00 Maroc) يحقق 0."
-   },
-   "evidence": "bestHour=6 avg=74 worstHour=4 avg=0",
-   "rank": 5
   }
  ],
  "notes": [

@@ -1,12 +1,11 @@
-ACTIONS DU JOUR — 2026-12-31 (données du 2026-12-31T04:43:52Z)
+ACTIONS DU JOUR — 2026-12-31 (données du 2026-12-31T05:34:15Z)
 YouTube @seerahlight · Instagram @lightseerah
 Métriques : 43 abonnés · 72 vidéos · 28 vues/vidéo · meilleur format dhikr · meilleure heure 6:00 UTC
 
 1. [youtube / publish] Nouvelle vidéo « Dhikr » — même angle que la meilleure (140 vues)
    → Publier aujourd’hui à 06:00 UTC (07:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.
-   pourquoi : Ce format fait 74 vues en moyenne contre 28 pour la chaîne, sur 5 vidéos.
-   preuve : format=dhikr avg=74 channelAvg=28
-   À VALIDER PAR LUI : La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.
+   pourquoi : Ce format fait 75 vues en moyenne contre 28 pour la chaîne, sur 5 vidéos.
+   preuve : format=dhikr avg=75 channelAvg=28
 2. [instagram / publish] Un reel de l’extrait du jour, avec l’appel à suivre à l’écran (2 s)
    → Réutiliser l’extrait publié sur YouTube, ajouter une dernière image « تابع للحلقة القادمة » et publier à 18:00 Maroc.
    pourquoi : 12 publications et 0 abonné : le contenu circule, la conversion n’a jamais été demandée.
@@ -14,14 +13,9 @@ Métriques : 43 abonnés · 72 vidéos · 28 vues/vidéo · meilleur format dhik
 3. [youtube / format] Reprendre le format qui explose chez « استوديو النشامى للإنتاج الفني » (108.8M vues)
    → Une vidéo de 60 s, une seule scène historique, une phrase par plan, le texte incrusté. Même sujet que l’épisode du jour, monté dans ce style.
    pourquoi : La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».
-   preuve : topTrendViews=108812581
+   preuve : topTrendViews=108812793
 4. [youtube / retitle] Réécrire le titre d’une vidéo faible et la republier en épingle de chaîne
    → Titre actuel : « جلسة ذكر | الله أكبر 1000 مرة | صدقة جارية ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.
-   pourquoi : Cette vidéo fait 1 vues après 4 jours, contre 74 de moyenne pour le format « Dhikr » : le clic est le goulot.
-   preuve : worstVideo=zVWYm8AZbC8 views=1 formatAvg=74 days=4
-   À VALIDER PAR LUI : La série Dhikr est arrêtée de ton fait : cette recommandation attend ton feu vert, elle ne se lance pas d’elle-même.
-5. [youtube / schedule] Déplacer « Autre » de 04:00 UTC (05:00 Maroc) à 06:00 UTC (07:00 Maroc)
-   → Garder le même contenu, changer seulement l’heure d’aujourd’hui, et comparer demain.
-   pourquoi : Le créneau 06:00 UTC (07:00 Maroc) fait 74 vues, celui de 04:00 UTC (05:00 Maroc) fait 0.
-   preuve : bestHour=6 avg=74 worstHour=4 avg=0
+   pourquoi : Cette vidéo fait 1 vues après 4 jours, contre 75 de moyenne pour le format « Dhikr » : le clic est le goulot.
+   preuve : worstVideo=zVWYm8AZbC8 views=1 formatAvg=75 days=4
 ! 8 vidéo(s) de moins de 3 jours écartée(s) du changement de titre : trop récentes pour que le nombre de vues dise quelque chose du titre.
