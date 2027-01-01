@@ -1,15 +1,15 @@
 {
- "date": "2026-12-31",
- "generatedAt": "2026-12-31T05:34:15.532Z",
- "snapshotAt": "2026-12-31T05:34:15Z",
+ "date": "2027-01-01",
+ "generatedAt": "2027-01-01T04:48:38.956Z",
+ "snapshotAt": "2027-01-01T04:48:38Z",
  "platform": {
   "youtube": "seerahlight",
   "instagram": "lightseerah"
  },
  "metrics": {
-  "subscribers": 43,
-  "videos": 72,
-  "channelAvgViews": 28,
+  "subscribers": 53,
+  "videos": 77,
+  "channelAvgViews": 43,
   "bestFormat": "dhikr",
   "bestHourUtc": 6
  },
@@ -22,18 +22,18 @@
    "format": "dhikr",
    "time": 6,
    "title": {
-    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (140 vues)",
-    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (140 مشاهدة)"
+    "fr": "Nouvelle vidéo « Dhikr » — même angle que la meilleure (190 vues)",
+    "ar": "فيديو جديد « ذكر » — بنفس زاوية الأفضل (190 مشاهدة)"
    },
    "body": {
     "fr": "Publier aujourd’hui à 06:00 UTC (07:00 Maroc) un contenu « Dhikr », avec le texte à l’écran dès la première seconde et le lien de l’épisode complet en fin de vidéo.",
     "ar": "انشر اليوم على 06:00 UTC (07:00 Maroc) محتوى « ذكر »، والنص على الشاشة من الثانية الأولى، ورابط الحلقة الكاملة في آخر الفيديو."
    },
    "why": {
-    "fr": "Ce format fait 75 vues en moyenne contre 28 pour la chaîne, sur 5 vidéos.",
-    "ar": "هذا الشكل يحقق 75 مشاهدة في المتوسط مقابل 28 للقناة، على 5 فيديوهات."
+    "fr": "Ce format fait 120 vues en moyenne contre 43 pour la chaîne, sur 5 vidéos.",
+    "ar": "هذا الشكل يحقق 120 مشاهدة في المتوسط مقابل 43 للقناة، على 5 فيديوهات."
    },
-   "evidence": "format=dhikr avg=75 channelAvg=28",
+   "evidence": "format=dhikr avg=120 channelAvg=43",
    "rank": 1
   },
   {
@@ -57,13 +57,34 @@
    "rank": 2
   },
   {
+   "id": "retitle",
+   "score": 30,
+   "platform": "youtube",
+   "kind": "retitle",
+   "format": "ramadan",
+   "title": {
+    "fr": "Réécrire le titre d’une vidéo faible et la republier en épingle de chaîne",
+    "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
+   },
+   "body": {
+    "fr": "Titre actuel : « الاستعداد لرمضان: القرآن الذي بُني عليه الشهر — الحلقة 8 ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
+    "ar": "العنوان الحالي: « الاستعداد لرمضان: القرآن الذي بُني عليه الشهر — الحلقة 8 ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
+   },
+   "why": {
+    "fr": "Cette vidéo fait 3 vues après 5 jours, contre 10 de moyenne pour le format « Ramadan » : le clic est le goulot.",
+    "ar": "هذا الفيديو يحقق 3 مشاهدة بعد 5 يوماً، مقابل 10 في المتوسط لشكل « رمضان »: النقر هو العائق."
+   },
+   "evidence": "worstVideo=r3hCHTtfUi8 views=3 formatAvg=10 days=5",
+   "rank": 3
+  },
+  {
    "id": "competitor-gap",
    "score": 45,
    "platform": "youtube",
    "kind": "format",
    "title": {
-    "fr": "Reprendre le format qui explose chez « استوديو النشامى للإنتاج الفني » (108.8M vues)",
-    "ar": "أعد إنتاج الشكل الذي ينجح عند « استوديو النشامى للإنتاج الفني » (108.8 مليون مشاهدة)"
+    "fr": "Reprendre le format qui explose chez « استوديو النشامى للإنتاج الفني » (108.9M vues)",
+    "ar": "أعد إنتاج الشكل الذي ينجح عند « استوديو النشامى للإنتاج الفني » (108.9 مليون مشاهدة)"
    },
    "body": {
     "fr": "Une vidéo de 60 s, une seule scène historique, une phrase par plan, le texte incrusté. Même sujet que l’épisode du jour, monté dans ce style.",
@@ -73,28 +94,7 @@
     "fr": "La vidéo la plus vue de la niche sur « قصة النبي محمد » : « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… ».",
     "ar": "أكثر فيديو مشاهدة في المجال على « قصة النبي محمد »: « أروي لكم عن قصة للمصطفى (النسخة الأصلية مع الأنيمشين) || سمي… »."
    },
-   "evidence": "topTrendViews=108812793",
-   "rank": 3
-  },
-  {
-   "id": "retitle",
-   "score": 30,
-   "platform": "youtube",
-   "kind": "retitle",
-   "format": "dhikr",
-   "title": {
-    "fr": "Réécrire le titre d’une vidéo faible et la republier en épingle de chaîne",
-    "ar": "أعد كتابة عنوان فيديو ضعيف وثبّته في أعلى القناة"
-   },
-   "body": {
-    "fr": "Titre actuel : « جلسة ذكر | الله أكبر 1000 مرة | صدقة جارية ». Nouveau titre : la question que le spectateur se pose, sans numéro d’épisode.",
-    "ar": "العنوان الحالي: « جلسة ذكر | الله أكبر 1000 مرة | صدقة جارية ». العنوان الجديد: السؤال الذي يطرحه المشاهد، بلا رقم حلقة."
-   },
-   "why": {
-    "fr": "Cette vidéo fait 1 vues après 4 jours, contre 75 de moyenne pour le format « Dhikr » : le clic est le goulot.",
-    "ar": "هذا الفيديو يحقق 1 مشاهدة بعد 4 يوماً، مقابل 75 في المتوسط لشكل « ذكر »: النقر هو العائق."
-   },
-   "evidence": "worstVideo=zVWYm8AZbC8 views=1 formatAvg=75 days=4",
+   "evidence": "topTrendViews=108904950",
    "rank": 4
   }
  ],
@@ -102,6 +102,10 @@
   {
    "fr": "8 vidéo(s) de moins de 3 jours écartée(s) du changement de titre : trop récentes pour que le nombre de vues dise quelque chose du titre.",
    "ar": "تم استثناء 8 فيديو أقل من 3 أيام من تغيير العنوان: أحدث من أن يقول عدد المشاهدات شيئاً عن العنوان."
+  },
+  {
+   "fr": "« Savants » est en pause de son fait jusqu’au 5 janvier : aucune consigne ne porte sur ce format avant cette date.",
+   "ar": "«العلماء» موقوف بقراره حتى 5 يناير: لا توجيهات على هذا الشكل قبل ذلك."
   }
  ]
 }
